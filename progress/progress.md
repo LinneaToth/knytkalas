@@ -635,3 +635,31 @@ Got a complaint from an iPhone 12 user, that the kerning in the hero was ugly on
 Also fixed a bug that had people redirected to landing page when people signed up from the login route. Better auth apparently has a built in method for that, yay, newUserCallbackUrl. No need for manual redirects, if you're new you're just sent to onboarding with your next target as where you originally wanted to go.
 
 Listed dietary issues for guests on the event page, added a util that converts to a vegan pill if all animal based things are checked.
+
+# [2026-11-09]
+
+This weekend was exciting. Users are starting to enter the app. And I have gotten some really valuable feedback.
+
+Most are reluctant to join, which implies that the setup is causing too much friction. My hypothesis was that a google login, without need for separate Knytkalas credentials, would be easy to digest for my intended users. However.
+
+One (not overly tech confident) user reported issues with signing in. We agreed to look at it together whenever opportunity arose, and here is what I observed:
+
+User opened knytkalas.net on iPhone (unknown model), Safari
+User got to the sign in dialogue, but was presented with a different e-mail than the one I was previously asked to list as a testing account on google cloud console.
+User was reminded which mail it was, entered it.
+User was sent to an extra validation step with Google, which caused some irritation.
+User had to open their gmail, wait for a notification, and follow through with a several step dialogue. Endgame was confirming their identity with a number provided in the browser.
+FINALLY user was signed in.
+Once inside the application, they had no events (since they didn't follow the invite link to sign in)
+Back to Messenger, where User had a private message with the generated link with their invite token
+Click it
+Open up knytkalas.net with the invite
+.... but....
+Inside of the Messenger app's own browser, where they were NOT signed in
+You can feel the frustration brewing through those lines, right?
+It came to a point where I had to intervene, or else the progress would be truly cut of then and there. I showed them the three dots in the top right corner, where they were presented with the option of opening the link in their standard browser. Back to Safari!
+The invite now presented with them a button to join the event. "Join this event". All they ever wanted was to inform the host, yours truly, that they did NOT intend to attend this event, due to circumstances.
+This addresses something really important, I need to rephrase this to mirror what the user actually is doing. Opening the event to send their RSVP.
+They finally found their way into the event, and seemingly hated every minute of it.
+
+Lessons were learned.
