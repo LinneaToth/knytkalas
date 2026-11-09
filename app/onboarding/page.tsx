@@ -1,7 +1,6 @@
 import OnboardingForm from "@/features/onboarding/components/OnboardingForm";
 import { GoogleLogInButton } from "@/features/auth/components/GoogleLogInButton";
 import ContentBox from "@/ui/components/ContentBox";
-import FeatureHeadline from "@/ui/components/FeatureHeadline";
 import { isPathSafe } from "@/features/auth/utils/isPathSafe";
 import { redirect } from "next/navigation";
 import { getCurrentUser } from "@/features/auth/services/getCurrentUser";
@@ -48,9 +47,7 @@ export default async function OnboardingPage({
               <h2 className="uppercase">
                 Sign in with your Google account to get started
               </h2>
-              <GoogleLogInButton
-                callbackUrl={`/onboarding?target-url=${callbackUrl}`}
-              />{" "}
+              <GoogleLogInButton callbackUrl={callbackUrl} />{" "}
               <p className="italic">
                 This is a student project. <br />
                 Sign up is currently only available for invited participants.
