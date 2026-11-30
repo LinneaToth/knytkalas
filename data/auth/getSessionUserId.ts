@@ -1,6 +1,6 @@
 import "server-only";
 import { cache } from "react";
-import { auth } from "../../../data/auth/auth";
+import { auth } from "./auth";
 import { headers } from "next/headers";
 
 export const getSessionUserId = cache(async () => {

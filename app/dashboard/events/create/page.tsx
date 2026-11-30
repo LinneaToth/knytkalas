@@ -1,4 +1,3 @@
-"use server";
 import CreateEvent from "@/features/dashboard/components/Events/CreateEvent";
 import ContentBox from "@/ui/components/ContentBox";
 

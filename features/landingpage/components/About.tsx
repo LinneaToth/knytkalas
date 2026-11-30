@@ -8,8 +8,6 @@ export default function About() {
       className="mx-auto flex w-full max-w-7xl flex-col items-center justify-center gap-10 px-10 pt-20 text-center"
       id="about"
     >
-      {" "}
-      <h2 className="text-primary-darker uppercase">How it works</h2>{" "}
       <h3 className="text-primary-darkest text-5xl">
         From invite to the last bite
       </h3>

@@ -1,5 +1,3 @@
-"use server";
-
 import { getCurrentUser } from "@/features/auth/services/getCurrentUser";
 import ContentBox from "@/ui/components/ContentBox";
 import { redirect } from "next/navigation";

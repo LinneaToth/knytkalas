@@ -4,7 +4,7 @@ import Hero from "./Hero";
 import About from "./About";
 import Footer from "@/features/pageFrame/components/Footer";
 import NavBar from "@/features/pageFrame/components/NavBar";
-import { getSessionUserId } from "@/features/auth/services/getSessionUserId";
+import { getSessionUserId } from "@/data/auth/getSessionUserId";
 import { getUser } from "@/data/dal/user/getUser";
 import JoinTheParty from "./JoinTheParty";
 

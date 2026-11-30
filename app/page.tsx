@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
-import { getSessionUserId } from "@/features/auth/services/getSessionUserId";
+import { getSessionUserId } from "@/data/auth/getSessionUserId";
 import { getUser } from "@/data/dal/user/getUser";
 import LandingPage from "@/features/landingpage/components/LandingPage";
 

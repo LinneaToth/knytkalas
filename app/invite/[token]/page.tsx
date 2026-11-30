@@ -1,4 +1,3 @@
-"use server";
 import { getInviteByToken } from "@/data/dal/invite/getInviteByToken";
 import { getCurrentUserId } from "@/features/auth/services/getCurrentUserId";
 import { getUser } from "@/data/dal/user/getUser";

@@ -663,3 +663,19 @@ This addresses something really important, I need to rephrase this to mirror wha
 They finally found their way into the event, and seemingly hated every minute of it.
 
 Lessons were learned.
+
+# [2026-11-29]
+
+It's been quiet in here. I have been focusing on finishing my internship, and on getting my report for this course on track.
+
+Most of the guests had no issues with using knytkalas.net as intended. Unfortunately, almost every household participating in the planned event were struck with varying degrees of colds and we have to cancel. The communication regarding that took place in the usual Messenger chat thread, but the load that my little app managed to take was noticeable. We have initiated a new event for Christmas Eve, leading to no trailing questions at all this round. I have hopes, and they are high. I also have a lot of features and improvements I want to implement, once the project is graded. During my internship, I have become buddies with Claude, and I intend to unleash the two of us on the repo when it is no longer a school project.
+
+# [2026-11-30]
+
+Back in the code, found missing authorization in two server actions. Anybody could add contributions and delete someone else's account. Oops. Added checks following already established patterns (signed in user? no? get out of here, etc).
+
+| Before                                       | After                                       |
+| -------------------------------------------- | ------------------------------------------- |
+| ![Account deletion before fix](./img/25.png) | ![Account deletion after fix](./img/26.png) |
+
+I also cleaned up the dietary preferences, since that could be considered health data and would supposedly be violating GDPR to keep after deletion, and removed the guests name from all and any invites.

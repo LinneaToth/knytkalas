@@ -1,6 +1,6 @@
 "use server";
 
-import { getSessionUserId } from "@/features/auth/services/getSessionUserId";
+import { getSessionUserId } from "@/data/auth/getSessionUserId";
 import { getEventsByUser } from "@/data/dal/event/getEventsByUser";
 
 export const getUsersEvents = async (
