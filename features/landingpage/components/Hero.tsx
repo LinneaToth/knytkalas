@@ -27,7 +27,7 @@ export default function Hero() {
           <div className="flex w-full max-w-200 flex-col items-start justify-center gap-3 py-5">
             <p className="text-md mb-5 max-w-xl">
               Organize menus, track guest list and RSVP’s and relax with built
-              in allergy administration. Seamless and collaborative!
+              in allergy administration.
             </p>
           </div>
           <nav className="z-20 flex w-full max-w-240 flex-col justify-start gap-5 sm:flex-row">
