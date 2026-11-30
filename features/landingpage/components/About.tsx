@@ -1,6 +1,5 @@
 import Image from "next/image";
 import AboutCard from "./AboutCard";
-import Button from "@/ui/components/Button";
 
 export default function About() {
   return (
@@ -8,9 +7,9 @@ export default function About() {
       className="mx-auto flex w-full max-w-7xl flex-col items-center justify-center gap-10 px-10 pt-20 text-center"
       id="about"
     >
-      <h3 className="text-primary-darkest text-5xl">
+      <h2 className="text-primary-darkest text-4xl">
         From invite to the last bite
-      </h3>
+      </h2>
       <div className="my-20 flex flex-col gap-16 lg:flex-row lg:items-stretch lg:gap-5">
         <AboutCard>
           <figure className="bg-card-background -mt-20 rounded-full p-5 shadow transition-transform duration-300 hover:rotate-6">
