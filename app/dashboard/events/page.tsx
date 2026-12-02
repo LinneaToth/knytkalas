@@ -9,16 +9,16 @@ export default async function Page() {
   const usersEvents = await getUsersEvents("all");
 
   return (
-    <>
-      <header className="col-span-2 col-start-2 row-start-1 p-10">
+    <div className="flex h-full flex-col">
+      <header className="p-10">
         <h1 className="text-h1">My Events </h1>
       </header>
 
-      <section className="col-span-3 col-start-2 row-start-2 w-full scrollbar-none overflow-y-scroll px-5 md:px-10">
+      <section className="h-full w-full scrollbar-none overflow-y-scroll px-5 md:px-10">
         {usersEvents.length > 0 && <EventList events={usersEvents} />}
         {usersEvents.length === 0 && (
-          <ContentBox glass={true}>
-            <div className="adjust-center flex flex-col items-center gap-5 pb-5">
+          <ContentBox glass={true} styling="h-full">
+            <div className="flex h-full flex-col items-center justify-center gap-5">
               {" "}
               <Image
                 src="/graphics/create-event.png"
@@ -27,16 +27,20 @@ export default async function Page() {
                 height={308}
               />
               <h2 className="text-h1 text-center">
-                ... You currently have no events
+                You currently have no events
               </h2>
               <p>You should create one!</p>
-              <Button href="/dashboard/events/create" variant="primary">
+              <Button
+                href="/dashboard/events/create"
+                variant="primary"
+                size="lg"
+              >
                 <Plus /> Create event
               </Button>
             </div>
           </ContentBox>
         )}
       </section>
-    </>
+    </div>
   );
 }
