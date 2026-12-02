@@ -24,10 +24,13 @@ export default function Logo({ outline = false }: { outline?: boolean }) {
         width={30}
         height={30}
       />
-      <span
-        data-text="Knytkalas"
-        className="text-secondary font-bagel relative z-10 before:absolute before:top-0 before:left-0 before:-z-10 before:content-[attr(data-text)] before:[-webkit-text-stroke:4px_white]"
-      >
+      <span className="text-secondary font-bagel relative z-10">
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute top-0 left-0 -z-10 select-none [-webkit-text-stroke:4px_white]"
+        >
+          Knytkalas
+        </span>
         Knytkalas
       </span>
     </div>

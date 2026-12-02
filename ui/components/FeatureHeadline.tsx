@@ -1,5 +1,5 @@
 type Props = {
-  size?: "small" | "medium" | "large";
+  size?: "medium" | "large";
   children: string;
   extraStyling?: string;
   color?: string;
@@ -12,18 +12,19 @@ export default function FeatureHeadline({
   color,
 }: Props) {
   let styling =
-    `relative z-10 ${color ? ` text-${color} ` : "text-secondary"} font-bagel before:content-[attr(data-text)] before:absolute before:left-0 before:top-0 before:-z-10 before:[-webkit-text-stroke:6px_white] ` +
+    `relative z-10 ${color ? ` text-${color} ` : "text-secondary"} font-bagel ` +
     (extraStyling ? `${extraStyling} ` : "");
 
-  styling +=
-    size === "small"
-      ? "text-md md:text-xl"
-      : size === "medium"
-        ? "text-xl md:text-3xl"
-        : "text-5xl";
+  styling += size === "medium" ? "text-xl md:text-3xl" : "text-5xl";
 
   return (
-    <span className={styling} data-text={children}>
+    <span className={styling}>
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute top-0 left-0 -z-10 select-none [-webkit-text-stroke:6px_white]"
+      >
+        {children}
+      </span>
       {children}
     </span>
   );
