@@ -679,3 +679,13 @@ Back in the code, found missing authorization in two server actions. Anybody cou
 | ![Account deletion before fix](./img/25.png) | ![Account deletion after fix](./img/26.png) |
 
 I also cleaned up the dietary preferences, since that could be considered health data and would supposedly be violating GDPR to keep after deletion, and removed the guests name from all and any invites.
+
+# [2026-12-02]
+
+Got some feedback. Events-page is BORING when you don't have any events. Added an illustration to cheer things up a bit.
+
+| Before                               | After                                                                          |
+| ------------------------------------ | ------------------------------------------------------------------------------ |
+| ![No events](./img/empty_events.png) | ![No events, but with graphic and a CTA button](./img/no_events-decorated.png) |
+
+I also cleaned up the dietary preferences, since that could be considered health data and would supposedly be violating GDPR to keep after deletion, and removed the guests name from all and any invites.

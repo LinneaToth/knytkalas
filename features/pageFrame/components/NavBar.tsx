@@ -38,11 +38,11 @@ export default function NavBar({ mode = "notSignedIn" }: Props) {
   return (
     <header
       className={`${
-        mode === "signedin" ? "bg-primary" : "bg-background"
+        mode === "signedin" ? "bg-background/65" : "bg-background"
       } fixed top-0 left-0 z-50 flex h-16 w-full items-center justify-between px-5 shadow-md transition-all duration-500 ease-in-out sm:px-8`}
       id="top"
     >
-      <Logo outline={mode === "signedin"} />
+      <Logo />
 
       {mode === "notSignedIn" && (
         <nav className="flex items-center gap-2 sm:gap-4">
