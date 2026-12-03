@@ -689,3 +689,25 @@ Got some feedback. Events-page is BORING when you don't have any events. Added a
 | ![No events](./img/empty_events.png) | ![No events, but with graphic and a CTA button](./img/no_events-decorated.png) |
 
 I also cleaned up the dietary preferences, since that could be considered health data and would supposedly be violating GDPR to keep after deletion, and removed the guests name from all and any invites.
+
+# [2026-12-03]
+
+Today I got even more valuable user feedback, from one of my dear classmates. These are today's findings:
+
+**Inviting guests wasn't obvious.** She had added a guest by name, and then asked how that guest would actually get invited. The answer is "Copy invite link" in the guest list, but that wasn't clear to her. The invite creation sits at the bottom of the event page, in the guest section, so it's easy to miss.
+
+**"Add guest" was mistaken for inviting guests.** In the status block, the host can add extra guests. She assumed that was where you invite people. It's actually meant for +1s who don't need their own link, like kids or a grandmother. The wording doesn't say that.
+
+**A quick note on names:** the name the host types in is replaced by the guest's own profile name once they claim the invite. Until then, the invite greets them with whatever the host wrote. So "Mr. Poopypants" would show up on the invite. If hosts are being silly, it is on them.
+
+**The link preview is plain.** Shared in a chat, the invite only shows the generic app title and description, with no image. Invites deserve their own festive preview, like "You're invited!", and a share image.
+
+**Suggestions that came out of it:**
+
+- Move invite creation higher up, either into the status block or above the guest list.
+- Make it a clearer button, with an icon and a stronger color, like "Create new invite".
+- Possibly one entry point where the host chooses: Either a guest with their own invite link, or a +1 who just tags along.
+
+This has been bugging me for a while, and the feedback confirms it. It needs a bit of restructuring, so it goes to the backlog. I'll fix it if I have the time, otherwise it's a future iteration. Same goes for letting users add each other as friends and invite within the app, instead of passing links around.
+
+Also, I updated the 404-page with a gubbe holding a 404-sign. Priorities were made.
