@@ -13,7 +13,7 @@ export default async function NotFound() {
       <NavBar mode={userId ? "signedin" : "notSignedIn"} />
       <main className="mt-20 mr-auto mb-20 ml-auto flex w-full max-w-350 flex-1 flex-col">
         <header className="p-10">
-          <h1 className="text-h1">404 - Page not found</h1>
+          <h1 className="text-h1">Page not found</h1>
         </header>
 
         <section className="h-full w-full scrollbar-none overflow-y-scroll px-5 md:px-10">
@@ -25,9 +25,9 @@ export default async function NotFound() {
                 width={300}
                 height={308}
               />
-              <h2 className="text-h1 text-center">
-                This page, we simply could not find
-              </h2>
+              <p className="text-center">
+                Oops! This link didn't bring anything to the potluck
+              </p>
               <Button href="/" variant="primary" size="lg">
                 go back home
               </Button>
