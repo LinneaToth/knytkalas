@@ -66,15 +66,17 @@
 }
 
 @utility text-h1 {
-  @apply text-3xl font-bold text-primary-darkest text-center lg:text-start lg:ml-8 w-full
+  @apply text-3xl font-bold text-primary-darkest text-center lg:text-start lg:ml-8 w-full;
+}
+
+@utility text-h2 {
+  @apply text-lg font-bold text-primary-darkest text-center lg:text-start w-full;
 }
 
 
 
 h1 {
   font-family: var(--font-poppins);
-
-
 }
 
 h2,
@@ -84,6 +86,12 @@ h5,
 h6 {
   font-weight: 500;
   font-family: var(--font-poppins);
+}
+
+input,
+select,
+textarea {
+  border: 1px solid var(--color-primary);
 }
 
 body {

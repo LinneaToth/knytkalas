@@ -711,3 +711,7 @@ Today I got even more valuable user feedback, from one of my dear classmates. Th
 This has been bugging me for a while, and the feedback confirms it. It needs a bit of restructuring, so it goes to the backlog. I'll fix it if I have the time, otherwise it's a future iteration. Same goes for letting users add each other as friends and invite within the app, instead of passing links around.
 
 Also, I updated the 404-page with a gubbe holding a 404-sign. Priorities were made.
+
+# [2026-12-04]
+
+Writing my report, checking results vs my initial MVP. Some edits were made along the way, that's fine, those were motivated. Except for one. Leaving out implementation of editing contributions didn't sit well with me. Spent some hours on that today, following the same pattern as creation and editing of events.

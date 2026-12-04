@@ -1,8 +1,11 @@
 "use client";
 
-import { useState, useTransition } from "react";
-import { Trash2 } from "lucide-react";
+import { useState, useTransition, useActionState } from "react";
+import { Pencil } from "lucide-react";
 import { IssueType } from "@/generated/prisma";
+import ContributionForm from "./ContributionForm";
+import { updateContribution } from "../../services/updateContribution";
+import type { ContributionFormFields } from "../../utils/contributionFormFields";
 import IssuePills from "./IssuePills";
 import { getContributionsByEvent } from "../../services/getContributionsByEvent";
 import { deleteContribution } from "../../services/deleteContribution";
@@ -15,6 +18,8 @@ type Props = {
   eventHasBeen: boolean;
 };
 
+type SaveState = { error: string; fields: ContributionFormFields } | undefined;
+
 export default function ContributionsCard({
   issuesFound,
   contribution,
@@ -22,7 +27,8 @@ export default function ContributionsCard({
   eventHasBeen,
 }: Props) {
   const isUsersContribution = contribution.inviteId === usersInviteId;
-  const [pending, startTransition] = useTransition(); //pending is true while the action is running
+  const [isEditing, setIsEditing] = useState(false);
+  const [isDeleting, startTransition] = useTransition();
   const [error, setError] = useState<string | null>(null);
 
   const handleDelete = () => {
@@ -43,9 +49,53 @@ export default function ContributionsCard({
     });
   };
 
+  //Called by useActionState when the form is submitted. Expected errors are returned (with what the user typed) and end up in saveState, thrown ones reach the nearest error boundary
+  const handleSave = async (prevState: SaveState, formData: FormData) => {
+    const updateResult = await updateContribution(
+      contribution.contribution.id,
+      formData,
+    );
+    if (updateResult?.error) return updateResult;
+    setIsEditing(false);
+  };
+
+  const [saveState, saveAction, isSaving] = useActionState(
+    handleSave,
+    undefined,
+  );
+
   const otherIssues = contribution.contribution.contains.filter(
     (issue) => !issuesFound.includes(issue),
   );
+
+  //All hooks are called above this line, so the early return never changes the order React sees them in
+  if (isEditing) {
+    return (
+      <li className="border-primary bg-card-background/60 relative flex flex-col gap-3 rounded-2xl border p-5 shadow">
+        <ContributionForm
+          handleFormAction={saveAction}
+          mode="edit"
+          //After an expected error: what the user typed. Otherwise: the saved contribution, as strings the inputs expect
+          contributionData={
+            saveState?.fields ?? {
+              name: contribution.contribution.name,
+              category: contribution.contribution.category,
+              servings: contribution.contribution.servings
+                ? String(contribution.contribution.servings)
+                : "",
+              description: contribution.contribution.description ?? "",
+              contains: contribution.contribution.contains,
+            }
+          }
+          pending={isSaving || isDeleting}
+          onCancel={() => setIsEditing(false)}
+          onDelete={handleDelete}
+        />
+        {saveState?.error && <p className="text-error">{saveState.error}</p>}
+        {error && <p className="text-error">{error}</p>}
+      </li>
+    );
+  }
 
   return (
     <li
@@ -60,11 +110,12 @@ export default function ContributionsCard({
         </h3>
         {isUsersContribution && !eventHasBeen && (
           <button
-            className="text-secondary cursor-pointer disabled:cursor-not-allowed disabled:opacity-60"
-            disabled={pending}
-            onClick={handleDelete}
+            className="text-primary-darkest cursor-pointer disabled:cursor-not-allowed disabled:opacity-60"
+            disabled={isDeleting}
+            onClick={() => setIsEditing(true)}
+            aria-label="Edit contribution"
           >
-            <Trash2 />
+            <Pencil />
           </button>
         )}
       </header>
@@ -78,7 +129,6 @@ export default function ContributionsCard({
         Brought by {isUsersContribution ? "you" : contribution.guestName}
       </p>
       <div className="flex justify-between">
-        {" "}
         <IssuePills
           alertIssues={issuesFound}
           otherIssues={otherIssues}

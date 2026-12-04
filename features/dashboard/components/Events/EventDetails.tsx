@@ -132,7 +132,7 @@ export default function EventDetails({ event, date, time, role }: Props) {
 
             <Button
               hoverMove={false}
-              variant="secondary"
+              variant={event.deletedAt ? "dark" : "destructive"}
               size="sm"
               onClick={handleToggleCancel}
               loading={isToggling}

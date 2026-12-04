@@ -75,16 +75,7 @@ export default function EventForm({
       />
 
       <div className="flex w-full flex-col items-center gap-3 md:flex-row md:justify-center">
-        <Button
-          type="submit"
-          variant="dark"
-          loading={pending}
-          className="w-full md:w-auto"
-        >
-          {mode === "edit" ? "Update event" : "Create event"}
-        </Button>
         {onCancel && (
-          //type="button" so it doesn't submit the form it's inside
           <Button
             type="button"
             onClick={onCancel}
@@ -93,7 +84,15 @@ export default function EventForm({
           >
             Cancel
           </Button>
-        )}
+        )}{" "}
+        <Button
+          type="submit"
+          variant="dark"
+          loading={pending}
+          className="w-full md:w-auto"
+        >
+          {mode === "edit" ? "Update event" : "Create event"}
+        </Button>
       </div>
     </Form>
   );
