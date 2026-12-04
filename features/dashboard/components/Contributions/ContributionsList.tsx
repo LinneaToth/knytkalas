@@ -56,11 +56,7 @@ export default function ContributionsList({
             ];
             return (
               <ContributionsCard
-                key={
-                  contribution.inviteId +
-                  contribution.contribution.name +
-                  contribution.contribution.servings
-                }
+                key={contribution.contribution.id}
                 issuesFound={issuesFound}
                 contribution={contribution}
                 usersInviteId={usersInviteId}

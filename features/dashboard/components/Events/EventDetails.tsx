@@ -58,7 +58,7 @@ export default function EventDetails({ event, date, time, role }: Props) {
   if (isEditing) {
     return (
       <ContentBox styling="flex flex-col gap-3 md:col-span-2" glass={true}>
-        <h2>Editing Event</h2>
+        <h2 className="text-h2">Editing event</h2>
         <EventForm
           handleFormAction={saveAction}
           mode="edit"
@@ -132,7 +132,7 @@ export default function EventDetails({ event, date, time, role }: Props) {
 
             <Button
               hoverMove={false}
-              variant="secondary"
+              variant={event.deletedAt ? "dark" : "destructive"}
               size="sm"
               onClick={handleToggleCancel}
               loading={isToggling}

@@ -16,7 +16,7 @@ export const deleteContribution = async (contributionId: number) => {
 
   if (!currentUser) throw new Error("User not found"); //If there is no user but there is a contribution, something is broken. Not expected. Error thrown.
   if (invite?.guestId !== currentUser.id)
-    throw new Error("User is not authorized to delete this contribution"); //Proxy.ts guarantees a session when someone's in /dashboard, so a missing user means something is broken. Error thrown.
+    throw new Error("User is not authorized to delete this contribution");
 
   await deleteContributionDAL(contributionId);
 
