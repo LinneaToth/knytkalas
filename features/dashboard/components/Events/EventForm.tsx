@@ -84,7 +84,7 @@ export default function EventForm({
           >
             Cancel
           </Button>
-        )}{" "}
+        )}
         <Button
           type="submit"
           variant="dark"
