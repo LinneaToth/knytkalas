@@ -38,7 +38,8 @@ export default function RespondToEventButtons({
           <h3 className="mt-5">
             {totalGuests === 1
               ? "No extra people on your invite"
-              : `You are bringing ${totalGuests - 1} extra${totalGuests > 2 ? "s" : ""} `}
+              : `You are bringing ${totalGuests - 1} extra${totalGuests > 2 ? "s" : ""} `}{" "}
+            {" (kids or anyone else not up for handling their own invite)"}
           </h3>
           <section className="xs:flex-row flex flex-col items-stretch justify-center gap-3 lg:flex-col 2xl:flex-row">
             {" "}
@@ -64,7 +65,7 @@ export default function RespondToEventButtons({
           </section>
         </>
       )}
-      <h3 className="mt-5 mb-5">
+      <h3 className="mt-3">
         {status === "PENDING"
           ? "Respond to invitation"
           : "Change your response"}

@@ -46,7 +46,12 @@
 }
 
 @utility input-field {
-  @apply bg-card-background text-foreground w-full rounded-lg p-3 outline-none focus:bg-focus focus:ring-2 focus:ring-primary;
+  @apply bg-card-background text-foreground w-full rounded-full border border-transparent h-9.5 px-4 py-1.5 text-base outline-none focus:bg-focus focus:ring-2 focus:ring-primary;
+
+  /* A pill shape clips multi-line text, so textareas get a large but fixed radius instead. They also need to grow with their content */
+  &:where(textarea) {
+    @apply rounded-3xl h-auto;
+  }
 }
 
 @utility icon-figure {

@@ -38,14 +38,17 @@ export default function CreateInvite({ eventId }: { eventId: number }) {
 
   if (!isActive) {
     return (
-      <Button
-        onClick={toggleActive}
-        size="sm"
-        variant="secondary"
-        className="w-full md:w-auto md:self-center"
-      >
-        Create new invite
-      </Button>
+      <>
+        <h3 className="mt-5 text-center">Send a new invite</h3>
+        <Button
+          onClick={toggleActive}
+          size="sm"
+          variant="secondary"
+          className="self-center"
+        >
+          Create invite
+        </Button>
+      </>
     );
   }
 
@@ -74,33 +77,43 @@ export default function CreateInvite({ eventId }: { eventId: number }) {
     >
       <h3>Invite guest</h3>
       <label htmlFor="guestName">Name</label>
-      <input
-        type="text"
-        name="guestName"
-        id="guestName"
-        placeholder="Joe Jonsson"
-        required
-        className="bg-background text-foreground focus:bg-focus w-full p-3"
-      />
       <input type="hidden" name="eventId" value={eventId} />
-      {state?.error && <p className="text-error">{state.error}</p>}
-      <div className="flex w-full flex-col items-center gap-3 md:flex-row md:justify-center">
-        <Button type="submit" loading={isCreating} className="w-full md:w-auto">
-          Create invite
-        </Button>
-        {/* type="button" so it doesn't submit the form it's inside */}
-        <Button
-          type="button"
-          onClick={() => {
-            toggleActive();
-            setSuccess(false);
-          }}
-          disabled={isCreating}
-          className="w-full md:w-auto"
-        >
-          Cancel
-        </Button>
+      {/* Stacked on small screens; from md the input and buttons share one row */}
+      <div className="flex w-full flex-col gap-3 md:flex-row md:items-center">
+        <input
+          type="text"
+          name="guestName"
+          id="guestName"
+          placeholder="Joe Jonsson"
+          required
+          className="input-field md:min-w-0 md:flex-1"
+        />
+        <div className="flex w-full flex-col items-center gap-3 md:w-auto md:shrink-0 md:flex-row">
+          <Button
+            type="submit"
+            variant="dark"
+            loading={isCreating}
+            size="sm"
+            className="w-full md:w-auto"
+          >
+            Create invite
+          </Button>
+          {/* type="button" so it doesn't submit the form it's inside */}
+          <Button
+            type="button"
+            onClick={() => {
+              toggleActive();
+              setSuccess(false);
+            }}
+            disabled={isCreating}
+            size="sm"
+            className="w-full md:w-auto"
+          >
+            Cancel
+          </Button>
+        </div>
       </div>
+      {state?.error && <p className="text-error">{state.error}</p>}
     </Form>
   );
 }

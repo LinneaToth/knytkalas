@@ -35,9 +35,9 @@ export default function ContributionForm({
       action={handleFormAction}
       className="@container flex flex-col gap-5 px-[1px]"
     >
-      <h2 className="text-h2">
+      <h3>
         {mode === "create" ? "What are you bringing?" : "Edit contribution"}
-      </h2>
+      </h3>
       {onDelete && (
         <button
           type="button"
@@ -54,8 +54,8 @@ export default function ContributionForm({
       <div className="flex flex-col gap-4 @xl:flex-row @xl:gap-8">
         {/* Left column */}
         <div className="flex flex-col gap-4 @xl:flex-1">
-          <div className="flex flex-col gap-1">
-            <label htmlFor={`${id}-name`} className="font-medium">
+          <div className="flex flex-col gap-2">
+            <label htmlFor={`${id}-name`}>
               Name of Dish/Item
             </label>
             <input
@@ -67,8 +67,8 @@ export default function ContributionForm({
               defaultValue={contributionData?.name}
             />
           </div>
-          <div className="flex flex-col gap-1 @xl:flex-1">
-            <label htmlFor={`${id}-description`} className="font-medium">
+          <div className="flex flex-col gap-2 @xl:flex-1">
+            <label htmlFor={`${id}-description`}>
               Description (Optional)
             </label>
             <textarea
@@ -84,8 +84,8 @@ export default function ContributionForm({
         {/* Right column */}
         <div className="flex flex-col gap-4 @xl:flex-1">
           <div className="flex gap-4">
-            <div className="flex min-w-0 flex-1 flex-col gap-1">
-              <label htmlFor={`${id}-category`} className="font-medium">
+            <div className="flex min-w-0 flex-1 flex-col gap-2">
+              <label htmlFor={`${id}-category`}>
                 Category
               </label>
               <select
@@ -103,10 +103,10 @@ export default function ContributionForm({
                 ))}
               </select>
             </div>
-            <div className="flex w-36 shrink-0 flex-col gap-1">
+            <div className="flex w-28 shrink-0 flex-col gap-2">
               <label
                 htmlFor={`${id}-servings`}
-                className="font-medium whitespace-nowrap"
+                className="whitespace-nowrap"
               >
                 Servings
               </label>
@@ -121,8 +121,8 @@ export default function ContributionForm({
             </div>
           </div>
 
-          <div className="flex flex-col gap-1">
-            <label className="font-medium">Contains (Dietary/Allergens)</label>
+          <div className="flex flex-col gap-2">
+            <label>Contains (Dietary/Allergens)</label>
             <div className="grid grid-cols-2 gap-2">
               {ISSUE_TYPES.map((issue) => (
                 <label
@@ -131,6 +131,7 @@ export default function ContributionForm({
                 >
                   <input
                     type="checkbox"
+                    className="accent-primary-darkest size-4 cursor-pointer"
                     name="contains"
                     value={issue}
                     defaultChecked={contributionData?.contains?.includes(issue)}
@@ -147,11 +148,23 @@ export default function ContributionForm({
         </div>
       </div>
 
-      <div className="mt-2 flex w-full items-center justify-center gap-3">
-        <Button disabled={pending} type="button" onClick={onCancel}>
+      <div className="mt-2 flex w-full flex-col items-center gap-3 md:flex-row md:justify-center">
+        <Button
+          disabled={pending}
+          type="button"
+          onClick={onCancel}
+          size="sm"
+          className="w-full md:w-auto"
+        >
           Cancel
         </Button>
-        <Button type="submit" loading={pending} variant="dark">
+        <Button
+          type="submit"
+          loading={pending}
+          variant="dark"
+          size="sm"
+          className="w-full md:w-auto"
+        >
           {mode === "create" ? "Save contribution" : "Save changes"}
         </Button>
       </div>

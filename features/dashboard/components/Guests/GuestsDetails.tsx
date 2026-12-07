@@ -69,8 +69,9 @@ export default function GuestsDetails({ event, role }: Props) {
             : "grid-rows-[0fr] opacity-0"
         }`}
       >
-        <div className="overflow-hidden">
-          <div className="flex flex-col gap-8 pt-8">
+        {/* overflow-hidden also clips focus rings. -mx-1 widens the clipping area and px-1 inside moves the content back, so rings at the edges get room. pb-1 does the same at the bottom and collapses with the rest */}
+        <div className="-mx-1 overflow-hidden">
+          <div className="flex flex-col gap-8 px-1 pt-8 pb-1">
             <GuestList
               guests={event.guests}
               role={role}
