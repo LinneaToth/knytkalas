@@ -1,7 +1,14 @@
 import { NextResponse, NextRequest } from "next/server";
 import { getSessionCookie } from "better-auth/cookies";
 
-const PUBLIC_ROUTES = new Set(["/", "/login", "/onboarding"]);
+const PUBLIC_ROUTES = new Set([
+  "/",
+  "/login",
+  "/onboarding",
+  "/privacy",
+  "/terms",
+  "/about",
+]);
 
 export async function proxy(request: NextRequest) {
   const session = await getSessionCookie(request);

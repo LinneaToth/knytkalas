@@ -1,55 +1,26 @@
-"use client";
+import Link from "next/link";
 
-import { useState } from "react";
-import PrivacyModal from "./PrivacyModal";
-import AboutModal from "./AboutModal";
-import TermsModal from "./TermsModal";
-
-type ModalState = "privacy" | "about" | "terms" | null;
+const footerLinks = [
+  { href: "/privacy", label: "Privacy" },
+  { href: "/terms", label: "Terms" },
+  { href: "/about", label: "About" },
+];
 
 export default function Footer() {
-  const [modalState, setModalState] = useState<ModalState>(null);
-
   return (
-    <>
-      <footer className="bg-primary-darkest text-foreground-light flex h-32 w-full flex-col items-center justify-between px-8 py-8 shadow-md md:h-20 md:flex-row md:items-center">
-        <nav className="pb-3 md:pb-0">
-          <button
-            className="hover:text-accent cursor-pointer px-3 md:px-6"
-            onClick={() => setModalState("privacy")}
+    <footer className="bg-primary-darkest text-foreground-light flex h-32 w-full flex-col items-center justify-between px-8 py-8 text-sm shadow-md md:h-20 md:flex-row md:items-center">
+      <nav className="pb-3 md:pb-0">
+        {footerLinks.map((link) => (
+          <Link
+            key={link.href}
+            href={link.href}
+            className="hover:text-accent px-3 md:px-6"
           >
-            Privacy
-          </button>
-          <button
-            className="hover:text-accent cursor-pointer px-3 md:px-6"
-            onClick={() => setModalState("terms")}
-          >
-            Terms
-          </button>
-          <button
-            className="hover:text-accent cursor-pointer px-3 md:px-6"
-            onClick={() => setModalState("about")}
-          >
-            About
-          </button>
-        </nav>
-        <span>© {new Date().getFullYear()} Knytkalas.net</span>
-      </footer>
-
-      <PrivacyModal
-        isOpen={modalState === "privacy"}
-        onClose={() => setModalState(null)}
-      />
-
-      <AboutModal
-        isOpen={modalState === "about"}
-        onClose={() => setModalState(null)}
-      />
-
-      <TermsModal
-        isOpen={modalState === "terms"}
-        onClose={() => setModalState(null)}
-      />
-    </>
+            {link.label}
+          </Link>
+        ))}
+      </nav>
+      <span>© {new Date().getFullYear()} Knytkalas.net</span>
+    </footer>
   );
 }
