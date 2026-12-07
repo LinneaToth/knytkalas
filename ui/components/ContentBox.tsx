@@ -45,7 +45,7 @@ export default function ContentBox({
       } ${surface} ${styling}`}
     >
       {loading && (
-        <div className="bg-card-background/50 absolute top-0 left-0 flex h-full w-full items-center justify-center rounded-3xl backdrop-blur-md">
+        <div className="bg-primary/20 absolute top-0 left-0 flex h-full w-full items-center justify-center rounded-3xl backdrop-blur-md">
           <LoadingSpinner />
         </div>
       )}
