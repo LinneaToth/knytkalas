@@ -32,7 +32,9 @@ export default async function OnboardingPage({
           styling="gap-5 text-center bg-opacity-30 backdrop-blur-lg p-10"
           glass={true}
         >
-          <h1 className="text-h1 text-primary-darkest">Join the party!</h1>
+          <h1 className="text-h1-box">
+            Join the party!
+          </h1>
 
           {user && (
             <>
@@ -45,8 +47,7 @@ export default async function OnboardingPage({
           {!user && (
             <>
               <h2 className="uppercase">
-                Sign in with your Google account
-                <br /> to get started
+                Sign in with your Google account to get started
               </h2>
               <GoogleLogInButton callbackUrl={callbackUrl} />{" "}
             </>

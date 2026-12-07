@@ -56,7 +56,7 @@ export default function OnboardingForm({ callbackUrl = "/dashboard" }: Props) {
             id="name"
             name="name"
             placeholder="Enter your name"
-            className="bg-background text-foreground focus:bg-focus w-full p-3"
+            className="input-field"
           />
         </div>
         <div className="flex w-full flex-col gap-1">
@@ -72,6 +72,7 @@ export default function OnboardingForm({ callbackUrl = "/dashboard" }: Props) {
                   <input
                     id={issue.toLowerCase()}
                     type="checkbox"
+                    className="accent-primary-darkest size-4 cursor-pointer"
                     name="avoids"
                     value={issue}
                   />

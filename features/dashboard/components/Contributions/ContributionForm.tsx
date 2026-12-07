@@ -55,9 +55,7 @@ export default function ContributionForm({
         {/* Left column */}
         <div className="flex flex-col gap-4 @xl:flex-1">
           <div className="flex flex-col gap-2">
-            <label htmlFor={`${id}-name`}>
-              Name of Dish/Item
-            </label>
+            <label htmlFor={`${id}-name`}>Name of Dish/Item</label>
             <input
               className="input-field"
               type="text"
@@ -68,9 +66,7 @@ export default function ContributionForm({
             />
           </div>
           <div className="flex flex-col gap-2 @xl:flex-1">
-            <label htmlFor={`${id}-description`}>
-              Description (Optional)
-            </label>
+            <label htmlFor={`${id}-description`}>Description (Optional)</label>
             <textarea
               id={`${id}-description`}
               name="description"
@@ -85,9 +81,7 @@ export default function ContributionForm({
         <div className="flex flex-col gap-4 @xl:flex-1">
           <div className="flex gap-4">
             <div className="flex min-w-0 flex-1 flex-col gap-2">
-              <label htmlFor={`${id}-category`}>
-                Category
-              </label>
+              <label htmlFor={`${id}-category`}>Category</label>
               <select
                 id={`${id}-category`}
                 name="category"
@@ -104,10 +98,7 @@ export default function ContributionForm({
               </select>
             </div>
             <div className="flex w-28 shrink-0 flex-col gap-2">
-              <label
-                htmlFor={`${id}-servings`}
-                className="whitespace-nowrap"
-              >
+              <label htmlFor={`${id}-servings`} className="whitespace-nowrap">
                 Servings
               </label>
               <input
@@ -150,6 +141,7 @@ export default function ContributionForm({
 
       <div className="mt-2 flex w-full flex-col items-center gap-3 md:flex-row md:justify-center">
         <Button
+          hoverMove={false}
           disabled={pending}
           type="button"
           onClick={onCancel}
@@ -159,6 +151,7 @@ export default function ContributionForm({
           Cancel
         </Button>
         <Button
+          hoverMove={false}
           type="submit"
           loading={pending}
           variant="dark"

@@ -74,6 +74,10 @@
   @apply text-3xl text-foreground-light text-center lg:text-start lg:ml-8 w-full;
 }
 
+@utility text-h1-box {
+  @apply text-3xl text-primary-darkest text-center w-full;
+}
+
 @utility text-h2 {
   @apply text-lg font-bold text-primary-darkest text-center lg:text-start w-full uppercase;
 }

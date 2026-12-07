@@ -26,7 +26,7 @@ export default async function Page() {
                 width={300}
                 height={308}
               />
-              <h2 className="text-h1 text-center">
+              <h2 className="text-h1-box">
                 You currently have no events
               </h2>
               <p>You should create one!</p>

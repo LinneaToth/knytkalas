@@ -54,6 +54,7 @@ export default function CreateContribution({ inviteId }: Props) {
       {!formOpen && (
         <div className="flex justify-center">
           <Button
+            hoverMove={false}
             size="sm"
             variant="secondary"
             onClick={() => {

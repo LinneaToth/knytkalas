@@ -24,7 +24,7 @@ export default async function Page({
             styling="gap-5 text-center bg-opacity-30 backdrop-blur-lg p-10"
             glass={true}
           >
-            <h1 className="text-h1">Invite not found</h1>
+            <h1 className="text-h1-box">Invite not found</h1>
           </ContentBox>
         </main>
       </>
@@ -42,7 +42,7 @@ export default async function Page({
             styling="gap-5 text-center bg-opacity-30 backdrop-blur-lg p-10"
             glass={true}
           >
-            <h1 className="text-h1">Event not found</h1>
+            <h1 className="text-h1-box">Event not found</h1>
           </ContentBox>
         </main>
       </>
@@ -61,7 +61,7 @@ export default async function Page({
             styling="gap-5 text-center bg-opacity-30 backdrop-blur-lg p-10"
             glass={true}
           >
-            <h1 className="text-h1">
+            <h1 className="text-h1-box">
               {isHost
                 ? `This invite was claimed by ${invite.guestName}!`
                 : "This invite has already been claimed!"}
@@ -87,7 +87,7 @@ export default async function Page({
           styling="gap-5 text-left bg-opacity-30 backdrop-blur-lg p-10"
           glass={true}
         >
-          <h1 className="text-h1">
+          <h1 className="text-h1-box">
             {isHost
               ? `This invite is for ${invite.guestName}`
               : `You are invited to ${event.occasion}`}
