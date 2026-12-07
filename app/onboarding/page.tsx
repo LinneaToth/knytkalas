@@ -45,13 +45,10 @@ export default async function OnboardingPage({
           {!user && (
             <>
               <h2 className="uppercase">
-                Sign in with your Google account to get started
+                Sign in with your Google account
+                <br /> to get started
               </h2>
               <GoogleLogInButton callbackUrl={callbackUrl} />{" "}
-              <p className="italic">
-                This is a student project. <br />
-                Sign up is currently only available for invited participants.
-              </p>
             </>
           )}
         </ContentBox>

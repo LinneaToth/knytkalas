@@ -37,11 +37,10 @@ export default function RespondToEventButtons({
         <>
           <h3 className="mt-5">
             {totalGuests === 1
-              ? "No extra guests"
-              : `You are bringing ${totalGuests - 1} extra guests`}
+              ? "No extra people on your invite"
+              : `You are bringing ${totalGuests - 1} extra${totalGuests > 2 ? "s" : ""} `}
           </h3>
-          {/* Stacked and full width below xs (425px), side by side from xs */}
-          <section className="flex flex-col items-stretch gap-3 xs:flex-row lg:flex-col 2xl:flex-row">
+          <section className="xs:flex-row flex flex-col items-stretch justify-center gap-3 lg:flex-col 2xl:flex-row">
             {" "}
             {totalGuests > 1 && (
               <Button
@@ -50,16 +49,17 @@ export default function RespondToEventButtons({
                 onClick={() => respond("GOING", -1)}
                 disabled={pending}
               >
-                <UserMinus /> Remove guest
+                <UserMinus size={18} /> Remove
               </Button>
             )}
             <Button
               size="sm"
               variant="primary"
+              className={totalGuests === 1 ? "w-full md:w-auto lg:w-full" : ""}
               onClick={() => respond("GOING", 1)}
               disabled={pending}
             >
-              <UserPlus /> Add guest
+              <UserPlus size={18} /> Add extra
             </Button>
           </section>
         </>
@@ -69,7 +69,6 @@ export default function RespondToEventButtons({
           ? "Respond to invitation"
           : "Change your response"}
       </h3>
-      {/* Stacked under the other boxes (below lg): same as other button rows. Floating box top right (lg+): full width */}
       <div className="flex w-full flex-col items-center gap-3 md:flex-row md:justify-center lg:flex-col lg:items-stretch">
         {status !== "GOING" && (
           <Button
@@ -83,6 +82,7 @@ export default function RespondToEventButtons({
         )}
         {status !== "DECLINED" && (
           <Button
+            size="sm"
             variant="dark"
             onClick={() => respond("DECLINED", 0)}
             disabled={pending}

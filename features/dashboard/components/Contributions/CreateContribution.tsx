@@ -54,6 +54,7 @@ export default function CreateContribution({ inviteId }: Props) {
       {!formOpen && (
         <div className="flex justify-center">
           <Button
+            size="sm"
             variant="secondary"
             onClick={() => {
               setFormOpen(true);

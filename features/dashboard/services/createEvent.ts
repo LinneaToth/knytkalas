@@ -20,9 +20,6 @@ export const createEvent = async (formData: FormData) => {
   const event = await createEventDAL({
     occasion: fields.occasion,
     date: new Date(date).toISOString(),
-    responseDeadline: fields.responseDeadline
-      ? new Date(fields.responseDeadline).toISOString()
-      : null,
     description: fields.description || null,
     location: fields.location || null,
     host: {
