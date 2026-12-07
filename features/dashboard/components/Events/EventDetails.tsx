@@ -1,11 +1,10 @@
 "use client";
 
 import { useState, useTransition, useActionState } from "react";
-import { useRouter } from "next/navigation";
-import Button from "@/ui/components/Button";
 import { toggleCancelEvent } from "../../services/toggleCancelEvent";
 import { getEventDetails } from "../../services/getEventDetails";
 import { Pencil, CalendarDays, MapPin, Clock10 } from "lucide-react";
+import Button from "@/ui/components/Button";
 import ContentBox from "@/ui/components/ContentBox";
 import EventForm from "./EventForm";
 import { updateEvent } from "../../services/updateEvent";
@@ -27,23 +26,30 @@ type Props = {
 export default function EventDetails({ event, date, time, role }: Props) {
   const [isEditing, setIsEditing] = useState(false);
   const [isToggling, startToggleTransition] = useTransition();
-  const router = useRouter();
 
   const eventHasBeen = event.date < new Date();
 
-  //toggleCancelEvent has no expected errors to return, so no error state. The transition gives a pending state and lets thrown errors reach the nearest error boundary
+  //Same pattern as handleDelete in ContributionsCard. confirm() stays outside the transition, so pending only covers the server call
+  //toggleCancelEvent has no expected errors to return, so no error state. Thrown errors reach the nearest error boundary, and revalidatePath in the action refreshes the page
   const handleToggleCancel = () => {
+    if (
+      !event.deletedAt &&
+      !confirm(
+        `This will cancel ${event.occasion}. You can re-publish it later.`,
+      )
+    )
+      return;
+
     startToggleTransition(async () => {
       await toggleCancelEvent(event.id);
-      router.refresh();
     });
   };
 
+  //Called by useActionState when the form is submitted. Expected errors are returned (with what the user typed) and end up in saveState, thrown ones reach the nearest error boundary
   const handleSave = async (prevState: SaveState, formData: FormData) => {
-    const updatedEvent = await updateEvent(event.id, formData);
-    if (updatedEvent?.error) return updatedEvent;
+    const updateResult = await updateEvent(event.id, formData);
+    if (updateResult?.error) return updateResult;
     setIsEditing(false);
-    router.refresh();
   };
 
   const [saveState, saveAction, isSaving] = useActionState(
@@ -51,14 +57,9 @@ export default function EventDetails({ event, date, time, role }: Props) {
     undefined,
   );
 
-  const onCancel = () => {
-    setIsEditing(false);
-  };
-
   if (isEditing) {
     return (
       <ContentBox styling="flex flex-col gap-3 md:col-span-2" glass={true}>
-        <h2 className="text-h2">Editing event</h2>
         <EventForm
           handleFormAction={saveAction}
           mode="edit"
@@ -69,79 +70,74 @@ export default function EventDetails({ event, date, time, role }: Props) {
               description: event.description || "",
               location: event.location || "",
               date: formatDate(event.date),
-              responseDeadline: event.responseDeadline
-                ? formatDate(event.responseDeadline).slice(0, 10) //date input wants YYYY-MM-DD
-                : "",
             }
           }
           pending={isSaving}
-          onCancel={onCancel}
+          onCancel={() => setIsEditing(false)}
         />
         {saveState?.error && <p className="text-error">{saveState.error}</p>}
       </ContentBox>
     );
   }
 
-  if (!isEditing) {
-    return (
-      <ContentBox styling="flex flex-col gap-5 md:col-span-2" glass={true}>
-        <h2 className="mr-auto uppercase">
-          {eventHasBeen && !event.deletedAt && `We hope you had a good time!`}
-          {event.deletedAt && "Cancelled event"}
-          {!eventHasBeen && !event.deletedAt && "When & Where"}
-        </h2>
+  return (
+    <ContentBox styling="flex flex-col gap-5 md:col-span-2" glass={true}>
+      <h2 className="uppercase">
+        {eventHasBeen && !event.deletedAt && `We hope you had a good time!`}
+        {event.deletedAt && "Cancelled event"}
+        {!eventHasBeen && !event.deletedAt && "When & Where"}
+      </h2>
 
-        {event.description && <p>{event.description}</p>}
-        <article className="flex w-full flex-col items-stretch gap-3 py-5 xl:flex-row">
-          <div
-            className={`${event.deletedAt ? "line-through" : ""} bg-card-background/60 flex items-center gap-3 rounded-2xl p-5 xl:flex-1`}
+      {event.description && <p>{event.description}</p>}
+      <article className="flex w-full flex-col items-stretch gap-3 py-5 xl:flex-row">
+        <div
+          className={`${event.deletedAt ? "line-through" : ""} bg-card-background/60 flex items-center gap-3 rounded-2xl p-5 xl:flex-1`}
+        >
+          <figure className="icon-figure-success">
+            <CalendarDays color="white" />
+          </figure>{" "}
+          {date}
+        </div>
+        <div
+          className={`${event.deletedAt ? "line-through" : ""} bg-card-background/60 flex items-center gap-3 rounded-2xl p-5 xl:flex-1`}
+        >
+          <figure className="icon-figure-success">
+            {" "}
+            <Clock10 color="white" />
+          </figure>
+          Start time: {time}
+        </div>
+        <div className="bg-card-background/60 flex items-center gap-3 rounded-2xl p-5 xl:flex-1">
+          <figure className="icon-figure-success">
+            <MapPin color="white" />
+          </figure>{" "}
+          {event.location ? event.location : "Location to be decided"}
+        </div>
+      </article>
+
+      <p>Hosted by: {role === "host" ? "You! " : event.hostName}</p>
+      {role === "host" && !eventHasBeen && (
+        <div className="flex w-full justify-end gap-3">
+          <Button
+            hoverMove={false}
+            onClick={() => setIsEditing(true)}
+            size="sm"
+            variant="secondary"
           >
-            <figure className="icon-figure-success">
-              <CalendarDays color="white" />
-            </figure>{" "}
-            {date}
-          </div>
-          <div
-            className={`${event.deletedAt ? "line-through" : ""} bg-card-background/60 flex items-center gap-3 rounded-2xl p-5 xl:flex-1`}
+            <Pencil size={15} /> Edit
+          </Button>
+
+          <Button
+            hoverMove={false}
+            variant="secondary"
+            size="sm"
+            onClick={handleToggleCancel}
+            loading={isToggling}
           >
-            <figure className="icon-figure-success">
-              {" "}
-              <Clock10 color="white" />
-            </figure>
-            Start time: {time}
-          </div>
-          <div className="bg-card-background/60 flex items-center gap-3 rounded-2xl p-5 xl:flex-1">
-            <figure className="icon-figure-success">
-              <MapPin color="white" />
-            </figure>{" "}
-            {event.location ? event.location : "Location to be decided"}
-          </div>
-        </article>
-
-        <p>Hosted by: {role === "host" ? "You! " : event.hostName}</p>
-        {role === "host" && !eventHasBeen && (
-          <div className="flex w-full justify-end gap-3">
-            <Button
-              hoverMove={false}
-              onClick={() => setIsEditing(true)}
-              size="sm"
-              variant="secondary"
-            >
-              <Pencil size={15} /> Edit
-            </Button>
-
-            <Button
-              hoverMove={false}
-              variant={event.deletedAt ? "dark" : "destructive"}
-              size="sm"
-              onClick={handleToggleCancel}
-              loading={isToggling}
-            >
-              {event.deletedAt ? "Re-publish event" : "Cancel event"}
-            </Button>
-          </div>
-        )}
-      </ContentBox>
-    );
-  }
+            {event.deletedAt ? "Re-publish event" : "Cancel event"}
+          </Button>
+        </div>
+      )}
+    </ContentBox>
+  );
 }

@@ -1,4 +1,5 @@
 "use server";
+import { revalidatePath } from "next/cache";
 import { getEvent } from "@/data/dal/event/getEvent";
 import { updateEvent } from "@/data/dal/event/updateEvent";
 import { getCurrentUserId } from "@/features/auth/services/getCurrentUserId";
@@ -13,7 +14,9 @@ export const toggleCancelEvent = async (eventId: number) => {
   if (!userIsHost)
     throw new Error("Only the host of an event can cancel or republish it"); //Should only be presented to host. If someone else got access and tried to manipulate the status, that truly is unexpected.
 
-  return await updateEvent(eventId, {
+  await updateEvent(eventId, {
     deletedAt: event.deletedAt ? null : new Date().toISOString(),
   });
+
+  revalidatePath(`/dashboard/events/${eventId}`);
 };

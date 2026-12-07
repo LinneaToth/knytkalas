@@ -151,12 +151,8 @@ export default function ContributionForm({
         <Button disabled={pending} type="button" onClick={onCancel}>
           Cancel
         </Button>
-        <Button type="submit" disabled={pending} variant="dark">
-          {pending
-            ? "Saving..."
-            : mode === "create"
-              ? "Save contribution"
-              : "Save changes"}
+        <Button type="submit" loading={pending} variant="dark">
+          {mode === "create" ? "Save contribution" : "Save changes"}
         </Button>
       </div>
     </Form>

@@ -66,35 +66,38 @@
 }
 
 @utility text-h1 {
-  @apply text-3xl font-bold text-primary-darkest text-center lg:text-start lg:ml-8 w-full;
+  @apply text-3xl font-thin text-primary-foreground text-center lg:text-start lg:ml-8 w-full;
 }
 
 @utility text-h2 {
-  @apply text-lg font-bold text-primary-darkest text-center lg:text-start w-full;
+  @apply text-lg font-bold text-primary-darkest text-center lg:text-start w-full uppercase;
 }
 
 
 
-h1 {
-  font-family: var(--font-poppins);
-}
+@layer base {
+  h1 {
+    font-family: var(--font-poppins);
+  }
 
-h2,
-h3,
-h4,
-h5,
-h6 {
-  font-weight: 500;
-  font-family: var(--font-poppins);
-}
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-weight: 400;
+    font-family: var(--font-poppins);
+    color: var(--color-primary-darkest);
+  }
 
-input,
-select,
-textarea {
-  border: 1px solid var(--color-primary);
-}
+  input,
+  select,
+  textarea {
+    border: 1px solid var(--color-primary);
+  }
 
-body {
-  color: var(--foreground);
-  font-family: var(--font-poppins), sans-serif;
+  body {
+    color: var(--foreground);
+    font-family: var(--font-poppins), sans-serif;
+  }
 }

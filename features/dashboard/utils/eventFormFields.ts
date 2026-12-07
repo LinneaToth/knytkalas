@@ -5,7 +5,6 @@ export type EventFormFields = {
   description: string;
   location: string;
   date: string;
-  responseDeadline: string;
 };
 
 export const getEventFormFields = (formData: FormData): EventFormFields => ({
@@ -13,5 +12,4 @@ export const getEventFormFields = (formData: FormData): EventFormFields => ({
   description: String(formData.get("description") ?? ""),
   location: String(formData.get("location") ?? ""),
   date: String(formData.get("date") ?? ""),
-  responseDeadline: String(formData.get("responseDeadline") ?? ""),
 });

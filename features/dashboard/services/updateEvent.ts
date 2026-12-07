@@ -1,4 +1,5 @@
 "use server";
+import { revalidatePath } from "next/cache";
 import { getEvent } from "@/data/dal/event/getEvent";
 import { updateEvent as updateEventDAL } from "@/data/dal/event/updateEvent";
 import { getCurrentUser } from "@/features/auth/services/getCurrentUser";
@@ -26,10 +27,9 @@ export const updateEvent = async (eventId: number, formData: FormData) => {
   await updateEventDAL(eventId, {
     occasion: fields.occasion,
     date: new Date(date).toISOString(),
-    responseDeadline: fields.responseDeadline
-      ? new Date(fields.responseDeadline).toISOString()
-      : null,
     description: fields.description || null,
     location: fields.location || null,
   });
+
+  revalidatePath(`/dashboard/events/${eventId}`);
 };

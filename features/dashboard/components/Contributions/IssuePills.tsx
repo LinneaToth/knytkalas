@@ -1,3 +1,4 @@
+import { TriangleAlert } from "lucide-react";
 import { IssueType } from "@/generated/prisma";
 
 type Props = {
@@ -18,9 +19,9 @@ export default function IssuePills({
       {alertIssues.map((issue) => (
         <div
           key={"issue" + issue}
-          className={`bg-card-background text-primary-darkest rounded-full px-3 py-2 text-xs font-semibold`}
+          className={`bg-card-background text-primary-darkest flex items-center gap-1 rounded-full px-3 py-2 text-xs font-semibold`}
         >
-          ⚠️ {issue}
+          <TriangleAlert size={14} /> {issue}
         </div>
       ))}
 

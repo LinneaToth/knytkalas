@@ -103,10 +103,8 @@ export default function ContributionsCard({
     >
       <header className="flex justify-between">
         <h3>
-          <span className="font-bold">
-            {capitalize(contribution.contribution.category)}
-          </span>{" "}
-          - {contribution.contribution.name}
+          {capitalize(contribution.contribution.category)}-{" "}
+          {contribution.contribution.name}
         </h3>
         {isUsersContribution && !eventHasBeen && (
           <button

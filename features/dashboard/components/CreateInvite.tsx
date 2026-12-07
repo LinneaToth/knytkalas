@@ -40,6 +40,7 @@ export default function CreateInvite({ eventId }: { eventId: number }) {
     return (
       <Button
         onClick={toggleActive}
+        size="sm"
         variant="secondary"
         className="w-full md:w-auto md:self-center"
       >
