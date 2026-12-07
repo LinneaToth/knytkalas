@@ -47,7 +47,7 @@ export default function EventCard({ event, dateString, timeString }: Props) {
           {event.role === "guest" && <h3>Hosted by {event.hostName}</h3>}{" "}
           <p className="mt-5">{description}</p>{" "}
         </header>{" "}
-        <div className="col-start-2 row-start-1 -mr-10 ml-auto inline-flex gap-3 self-start pr-6">
+        <div className="col-start-2 row-start-1 ml-auto inline-flex gap-3 self-start">
           <ResponseStatus
             perspective="self"
             isHost={event.role === "host"}
@@ -101,9 +101,6 @@ export default function EventCard({ event, dateString, timeString }: Props) {
           </p>
         </section>
       </article>
-      <div className={`hidden w-6 items-center md:flex`}>
-        <ChevronRight size="24" />
-      </div>
     </ContentBox>
   );
 }
