@@ -6,9 +6,10 @@ import { isPathSafe } from "../utils/isPathSafe";
 
 type Props = {
   callbackUrl?: string;
+  width?: "full" | null;
 };
 
-export function GoogleLogInButton({ callbackUrl }: Props) {
+export function GoogleLogInButton({ callbackUrl, width = null }: Props) {
   const url = callbackUrl || "/";
   const pathIsSafe = isPathSafe(url);
   const config = {
@@ -17,7 +18,12 @@ export function GoogleLogInButton({ callbackUrl }: Props) {
     newUserCallbackURL: `/onboarding?target-url=${pathIsSafe ? url : "/"}`,
   };
   return (
-    <Button variant="primary" onClick={() => signIn.social(config)} size="lg">
+    <Button
+      variant="primary"
+      onClick={() => signIn.social(config)}
+      size="md"
+      width={width}
+    >
       <LogIn /> Sign in with Google
     </Button>
   );

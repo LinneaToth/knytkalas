@@ -5,6 +5,7 @@ import JoinEventButton from "@/features/RSVP/components/JoinEventButton";
 import NavBar from "@/features/pageFrame/components/NavBar";
 import ContentBox from "@/ui/components/ContentBox";
 import Button from "@/ui/components/Button";
+import { GoogleLogInButton } from "@/features/auth/components/GoogleLogInButton";
 import { CalendarDays, Clock10, MapPin } from "lucide-react";
 
 export default async function Page({
@@ -126,17 +127,7 @@ export default async function Page({
             </Button>
           )}
           {!isHost && !currentUser && (
-            <div className="flex flex-col gap-3 sm:flex-row">
-              <Button href={`/onboarding?target-url=invite/${token}/`}>
-                New user? Sign up to join the event!
-              </Button>
-              <Button
-                variant="secondary"
-                href={`/login?target-url=/invite/${token}/`}
-              >
-                Returning user? Sign in to join this event!
-              </Button>
-            </div>
+            <GoogleLogInButton callbackUrl={`/invite/${token}/`} width="full" />
           )}
           {!isHost && currentUser && (
             <JoinEventButton token={token} eventId={event.id} />

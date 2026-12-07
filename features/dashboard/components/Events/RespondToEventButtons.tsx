@@ -73,6 +73,7 @@ export default function RespondToEventButtons({
       <div className="flex w-full flex-col items-center gap-3 md:flex-row md:justify-center lg:flex-col lg:items-stretch">
         {status !== "GOING" && (
           <Button
+            size="sm"
             variant="dark"
             onClick={() => respond("GOING", 0)}
             disabled={pending}

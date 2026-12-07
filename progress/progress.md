@@ -730,3 +730,7 @@ Response deadline is removed. I should motivate it. The truth is, I didn't want 
 When events are updated or cancelled, they call revalidatePath (meaning the page is updated and doesn't show stale data, bugfix)
 
 The forms were a bit wonky. They share size and styling now at least. Claude got the honor. Checkboxes get their colors from the color scheme.
+
+Clicked around and tested the app on my own. I had two buttons on the invite; one leading to sign up and one to sign in. Thing is, both these screens requires the user to click the GoogleLogInButton I made. So it seemed reasonable that here was a click to be saved.
+
+Also, had a new user test the app today. They are quite young and very well versed in using their phone. They received the link, and not even a minute later they had added their first contribution. "This was extremely easy", was their verdict.
