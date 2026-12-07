@@ -71,7 +71,7 @@
 }
 
 @utility text-h1 {
-  @apply text-3xl text-primary-darkest text-center lg:text-start lg:ml-8 w-full;
+  @apply text-3xl text-foreground-light text-center lg:text-start lg:ml-8 w-full;
 }
 
 @utility text-h2 {
