@@ -719,3 +719,14 @@ Writing my report, checking results vs my initial MVP. Some edits were made alon
 # [2026-12-07]
 
 My existing legal texts were shown as modals. Google requires URLs to make registration public. I had Claude move the existing content to separate pages.
+After some back-and-forthing with Google, the app is now published and anybody can register. Nice!
+
+Part of the recent user feedback was remedied. "add guest" was confusing, I developed the text a bit to explain that it is about extras, such as kids. Guess it's not perfect if I have to explain it in text, but it's something. The separate invite button is kept in the guest list, to make that connection clearer.
+
+When the guest list is collapsed, the counter still shows. If I have time, I will add a summary to the closed contributions card as well.
+
+Response deadline is removed. I should motivate it. The truth is, I didn't want it and it went.
+
+When events are updated or cancelled, they call revalidatePath (meaning the page is updated and doesn't show stale data, bugfix)
+
+The forms were a bit wonky. They share size and styling now at least. Claude got the honor. Checkboxes get their colors from the color scheme.
