@@ -1,19 +1,14 @@
-"use client";
-import InfoModal from "@/ui/components/InfoModal";
+import type { Metadata } from "next";
+import InfoPage from "@/features/pageFrame/components/InfoPage";
 
-type Props = {
-  isOpen: boolean;
-  onClose: () => void;
+export const metadata: Metadata = {
+  title: "About - Knytkalas",
 };
 
-export default function AboutModal({ isOpen, onClose }: Props) {
+export default function AboutPage() {
   return (
-    <InfoModal isOpen={isOpen} onClose={onClose}>
-      <h1>About</h1>
-      <p>Last updated: 2026-09-06</p>
-      <p className="bg-primary-darkest w-auto rounded-full text-center text-white">
-        THIS PROJECT IS STILL A WORK IN PROGRESS, DEADLINE IS IN DECEMBER 2026
-      </p>
+    <InfoPage title="About">
+      <p>Last updated: 2026-12-07</p>
       <p>
         Knytkalas.net is my graduation project ("examensarbete") for the{" "}
         <a
@@ -49,14 +44,12 @@ export default function AboutModal({ isOpen, onClose }: Props) {
       </p>
       <p>
         This final project permits AI-assisted work. I have used Claude and
-        Gemini deliberatel, as a sounding board, debugging partner and a
-        reviewer of my own code. I cherish understanding and craftsmanship. I
-        have strived to keep ownership of the crafting itself. On a few narrow,
-        explicitly scoped occasions I had Claude write and implement the code
-        directly, as a conscious choice to showcase my ability to effectively
-        collaborate with generative AI. On that note, I have also scrapped a
-        branch where I let Claude run wild. That was when and where I found my
-        current line drawn towards LLM augmentation.
+        Gemini as a sounding board, for debugging and for code reviws. The clay
+        figure-mascot is generated with Gemini, based on a hand sketch. The
+        montages are made with Affinity. On a few narrow, explicitly scoped
+        occasions I had Claude write and implement the code directly, mainly to
+        get a first taste of LLM-augmented development. Post graduation, Claude
+        and I will tackle the backlog!
       </p>
       <p>
         The full source code is public on GitHub:{" "}
@@ -71,6 +64,6 @@ export default function AboutModal({ isOpen, onClose }: Props) {
         .
       </p>
       <p className="italic">~ Linnéa</p>
-    </InfoModal>
+    </InfoPage>
   );
 }

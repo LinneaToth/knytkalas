@@ -1,15 +1,13 @@
-"use client";
-import InfoModal from "@/ui/components/InfoModal";
+import type { Metadata } from "next";
+import InfoPage from "@/features/pageFrame/components/InfoPage";
 
-type Props = {
-  isOpen: boolean;
-  onClose: () => void;
+export const metadata: Metadata = {
+  title: "Privacy Policy - Knytkalas",
 };
 
-export default function PrivacyModal({ isOpen, onClose }: Props) {
+export default function PrivacyPage() {
   return (
-    <InfoModal isOpen={isOpen} onClose={onClose}>
-      <h1>Privacy Policy</h1>
+    <InfoPage title="Privacy Policy">
       <p>Last updated: 2026-09-06</p>
       <p>
         Knytkalas.net is a student project built as part of a higher vocational
@@ -19,7 +17,7 @@ export default function PrivacyModal({ isOpen, onClose }: Props) {
       </p>
       <ol className="flex list-decimal flex-col gap-3">
         <li>
-          <h2>What we collect</h2>
+          <h2 className="text-h2">What we collect</h2>
           <ul className="flex flex-col gap-3">
             <li>
               Account data - When you sign in with Google, we receive your name,
@@ -59,7 +57,7 @@ export default function PrivacyModal({ isOpen, onClose }: Props) {
           </ul>
         </li>
         <li>
-          <h2>Why we use it</h2>
+          <h2 className="text-h2">Why we use it</h2>
           <ul className="flex flex-col gap-3">
             <li>To let you sign in and use Knytkalas.net</li>
             <li>
@@ -73,7 +71,7 @@ export default function PrivacyModal({ isOpen, onClose }: Props) {
           </ul>
         </li>
         <li>
-          <h2>Who we share it with</h2>
+          <h2 className="text-h2">Who we share it with</h2>
           <ul className="flex flex-col gap-3">
             <li>Google — For sign-in (Google Sign-In / OAuth)</li>
             <li>
@@ -85,14 +83,14 @@ export default function PrivacyModal({ isOpen, onClose }: Props) {
           We do not sell your data or share it with advertisers.
         </li>
         <li>
-          <h2>How long we keep it</h2>
+          <h2 className="text-h2">How long we keep it</h2>
           Event and invite data is kept for as long as the event exists, plus a
           limited period after (or until deleted by the host). Deleting your
           account removes your account data; contributions tied to a deleted
           invite are removed as well.
         </li>
         <li>
-          <h2>Your rights</h2> You can:
+          <h2 className="text-h2">Your rights</h2> You can:
           <ul className="flex flex-col gap-3">
             <li>
               See and edit your profile data at any time from your account.
@@ -114,15 +112,16 @@ export default function PrivacyModal({ isOpen, onClose }: Props) {
           </ul>
         </li>
         <li>
-          <h2>Children</h2> This Service isn't directed at children and isn't
-          intended for users under 13 (or the minimum age required by Google's
-          own terms).
+          <h2 className="text-h2">Children</h2> This Service isn't directed at
+          children and isn't intended for users under 13 (or the minimum age
+          required by Google's own terms).
         </li>
         <li>
-          <h2>Changes</h2> We may update this policy as Knytkalas.net changes.
-          We will update the "last updated" date above when we do.
+          <h2 className="text-h2">Changes</h2> We may update this policy as
+          Knytkalas.net changes. We will update the "last updated" date above
+          when we do.
         </li>
       </ol>
-    </InfoModal>
+    </InfoPage>
   );
 }

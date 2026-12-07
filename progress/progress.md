@@ -715,3 +715,7 @@ Also, I updated the 404-page with a gubbe holding a 404-sign. Priorities were ma
 # [2026-12-04]
 
 Writing my report, checking results vs my initial MVP. Some edits were made along the way, that's fine, those were motivated. Except for one. Leaving out implementation of editing contributions didn't sit well with me. Spent some hours on that today, following the same pattern as creation and editing of events.
+
+# [2026-12-07]
+
+My existing legal texts were shown as modals. Google requires URLs to make registration public. I had Claude move the existing content to separate pages.
