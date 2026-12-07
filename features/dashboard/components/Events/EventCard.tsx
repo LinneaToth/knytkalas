@@ -1,6 +1,5 @@
 "use client";
 import { useLinkStatus } from "next/link";
-import { spineColor } from "../../utils/spineColor";
 import { getUsersEvents } from "../../services/getUsersEvents";
 import {
   Watch,
@@ -34,8 +33,8 @@ export default function EventCard({ event, dateString, timeString }: Props) {
 
   return (
     <ContentBox
-      styling="md:flex-row cursor-pointer transition duration-300 hover:scale-101 ease-in-out "
-      elevation="raised"
+      styling="md:flex-row cursor-pointer transition duration-150 hover:bg-white/90 ease-in-out "
+      elevation="resting"
       glass={true}
       loading={pending}
     >
