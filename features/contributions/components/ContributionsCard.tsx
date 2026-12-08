@@ -9,7 +9,6 @@ import type { ContributionFormFields } from "../utils/contributionFormFields";
 import IssuePills from "./IssuePills";
 import { getContributionsByEvent } from "../services/getContributionsByEvent";
 import { deleteContribution } from "../services/deleteContribution";
-import { capitalize } from "@/utils/capitalize";
 
 type Props = {
   issuesFound: IssueType[];
@@ -68,10 +67,9 @@ export default function ContributionsCard({
     (issue) => !issuesFound.includes(issue),
   );
 
-  //All hooks are called above this line, so the early return never changes the order React sees them in
   if (isEditing) {
     return (
-      <li className="border-primary bg-card-background/60 relative flex flex-col gap-3 border-b p-5 last:border-b-0">
+      <article className="border-primary bg-card-background/60 relative flex flex-col gap-3 border-b p-5 last:border-b-0">
         <ContributionForm
           handleFormAction={saveAction}
           mode="edit"
@@ -93,19 +91,16 @@ export default function ContributionsCard({
         />
         {saveState?.error && <p className="text-error">{saveState.error}</p>}
         {error && <p className="text-error">{error}</p>}
-      </li>
+      </article>
     );
   }
 
   return (
-    <li
-      className={`flex flex-col gap-3 border-b px-5 py-3 last:border-b-0 ${issuesFound.length > 0 ? "border-error bg-error/10" : "border-primary bg-card-background/60"}`}
+    <article
+      className={`flex flex-col gap-3 border-b p-5 last:border-b-0 ${issuesFound.length > 0 ? "border-error bg-error/10" : "border-primary bg-card-background/60"}`}
     >
       <header className="flex justify-between">
-        <h3>
-          {capitalize(contribution.contribution.category)}-{" "}
-          {contribution.contribution.name}
-        </h3>
+        <h4>{contribution.contribution.name}</h4>
         {isUsersContribution && !eventHasBeen && (
           <button
             className="text-primary-darkest cursor-pointer disabled:cursor-not-allowed disabled:opacity-60"
@@ -119,20 +114,20 @@ export default function ContributionsCard({
       </header>
       {error && <p className="text-error">{error}</p>}
       {contribution.contribution.description && (
-        <p>{contribution.contribution.description}</p>
+        <p className="italic">{contribution.contribution.description}</p>
       )}
-      <p className="text-sm">
+      {/* <p className="text-sm">
         {Number(contribution.contribution.servings) > 0 &&
           `${contribution.contribution.servings} servings -`}{" "}
         Brought by {isUsersContribution ? "you" : contribution.guestName}
-      </p>
+      </p>*/}
       <div className="flex justify-between">
         <IssuePills
           alertIssues={issuesFound}
           otherIssues={otherIssues}
-          justify="end"
+          justify="start"
         />
       </div>
-    </li>
+    </article>
   );
 }

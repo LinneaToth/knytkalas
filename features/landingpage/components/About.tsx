@@ -24,8 +24,8 @@ export default function About() {
             Preferences and allergies
           </h3>
           <p>
-            Aunt Fatima is vegan, Uncle John can't do nuts. Knytkalas tracks
-            both and flags every dish that clashes.
+            Aunt Fatima is vegan, Uncle John can&apos;t do nuts. Knytkalas
+            tracks both and flags every dish that clashes.
           </p>
         </AboutCard>
         <AboutCard>
@@ -54,8 +54,8 @@ export default function About() {
           </figure>
           <h3 className="text-primary-darkest uppercase"> Skip the doubles</h3>
           <p>
-            Guests register their dish, how much of it and what's in it. We
-            can't promise a balanced menu, but the odds are improved!
+            Guests register their dish, how much of it and what&apos;s in it. We
+            can&apos;t promise a balanced menu, but the odds are improved!
           </p>
         </AboutCard>
       </div>

@@ -5,14 +5,7 @@ import { LoaderCircle } from "lucide-react";
 interface Props extends ButtonHTMLAttributes<HTMLButtonElement> {
   children: ReactNode;
   size?: "sm" | "md" | "lg" | "icon";
-  variant?:
-    | "primary"
-    | "secondary"
-    | "tertiary"
-    | "destructive"
-    | "dark"
-    | "light"
-    | "ghost";
+  variant?: "primary" | "secondary" | "dark" | "light" | "ghost" | "text";
   href?: string;
   onClick?: () => void;
   width?: "full" | null;
@@ -64,14 +57,6 @@ export default function Button({
       styling +=
         " border-primary-darkest text-primary-darkest hover:bg-primary-darkest/10 ";
       break;
-    case "tertiary":
-      styling +=
-        "  border-transparent bg-transparent text-primary-darkest underline underline-offset-4 hover:opacity-70 ";
-      break;
-    case "destructive":
-      styling +=
-        " border-transparent bg-secondary text-foreground hover:brightness-105 ";
-      break;
     case "dark":
       styling +=
         " border-transparent bg-primary-darkest text-foreground-light shadow-[0_6px_16px_-4px_rgba(48,76,137,0.35)]   ";
@@ -83,6 +68,10 @@ export default function Button({
     case "ghost":
       styling +=
         " border-transparent bg-white/45 text-foreground hover:bg-white/65 ";
+      break;
+    case "text":
+      styling +=
+        " border-transparent bg-white/00 text-foreground hover:bg-primary-darkest/10";
       break;
   }
 
