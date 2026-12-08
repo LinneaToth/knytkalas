@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef } from "react";
 import ContentBox from "@/ui/components/ContentBox";
 import ContributionsList from "./ContributionsList";
 import CreateContribution from "./CreateContribution";

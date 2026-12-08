@@ -3,9 +3,10 @@
 import { IssueType } from "@/generated/prisma";
 import { getContributionsByEvent } from "../services/getContributionsByEvent";
 import { useState } from "react";
-import { sortContributions } from "../utils/sortContributions";
 import Button from "@/ui/components/Button";
 import ContributionsCard from "./ContributionsCard";
+import { groupContributions } from "../utils/groupContributions";
+import { capitalize } from "@/utils/capitalize";
 
 type Props = {
   contributions: Awaited<ReturnType<typeof getContributionsByEvent>>;
@@ -21,53 +22,70 @@ export default function ContributionsList({
   eventHasBeen,
 }: Props) {
   const [sortBy, setSortBy] = useState<"user" | "category">("user");
+
   if (!contributions) return <></>;
 
-  const shownContributions = sortContributions(contributions, sortBy);
+  const shownContributions = groupContributions(contributions, sortBy);
 
   return (
     <section>
-      <div className="flex content-center justify-end gap-3">
-        <p className="mr-auto">group by: </p>
-        <Button
-          hoverMove={false}
-          size="sm"
-          variant={sortBy === "category" ? "dark" : "secondary"}
-          onClick={() => setSortBy("category")}
-        >
-          Categories
-        </Button>{" "}
-        <Button
-          hoverMove={false}
-          size="sm"
-          variant={sortBy === "user" ? "dark" : "secondary"}
-          onClick={() => setSortBy("user")}
-        >
-          User
-        </Button>
+      <div className="flex content-center justify-end gap-1">
+        <div className="bg-card-background/60 inset-shadow-inactive/20 border-primary flex gap-1 rounded-full border p-1 inset-shadow-sm">
+          <Button
+            hoverMove={false}
+            size="sm"
+            variant={sortBy === "category" ? "dark" : "text"}
+            onClick={() => setSortBy("category")}
+          >
+            Categories
+          </Button>{" "}
+          <Button
+            hoverMove={false}
+            size="sm"
+            variant={sortBy === "user" ? "dark" : "text"}
+            onClick={() => setSortBy("user")}
+          >
+            User
+          </Button>
+        </div>
       </div>
-      <ul className="mt-8 flex flex-col gap-3">
-        {shownContributions ? (
-          shownContributions.map((contribution) => {
-            const issuesFound = [
-              ...new Set(avoids).intersection(
-                new Set(contribution.contribution.contains),
-              ),
-            ];
+
+      {shownContributions.size > 0 ? (
+        <ul className="border-primary mt-8 flex flex-col overflow-hidden rounded-3xl border">
+          {[...shownContributions].map(([heading, items]) => {
             return (
-              <ContributionsCard
-                key={contribution.contribution.id}
-                issuesFound={issuesFound}
-                contribution={contribution}
-                usersInviteId={usersInviteId}
-                eventHasBeen={eventHasBeen}
-              />
+              <li
+                key={heading}
+                className="border-primary border-b last:border-b-0"
+              >
+                <h3 className="border-primary text-primary-darkest border-b pt-5 pb-2 pl-5">
+                  {sortBy === "category" ? capitalize(heading) : heading} -{" "}
+                  {items.length}
+                </h3>
+
+                {items.map((contribution) => {
+                  const issuesFound = [
+                    ...new Set(avoids).intersection(
+                      new Set(contribution.contribution.contains),
+                    ),
+                  ];
+                  return (
+                    <ContributionsCard
+                      key={contribution.contribution.id}
+                      issuesFound={issuesFound}
+                      contribution={contribution}
+                      usersInviteId={usersInviteId}
+                      eventHasBeen={eventHasBeen}
+                    />
+                  );
+                })}
+              </li>
             );
-          })
-        ) : (
-          <p>No contributions are listed for this event</p>
-        )}
-      </ul>
+          })}
+        </ul>
+      ) : (
+        <p className="mt-8">No contributions are listed for this event</p>
+      )}
     </section>
   );
 }
