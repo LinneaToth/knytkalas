@@ -1,7 +1,7 @@
 import { getInviteByToken } from "@/data/dal/invite/getInviteByToken";
 import { getCurrentUserId } from "@/features/auth/services/getCurrentUserId";
 import { getUser } from "@/data/dal/user/getUser";
-import JoinEventButton from "@/features/RSVP/components/JoinEventButton";
+import JoinEventButton from "@/features/invites/components/JoinEventButton";
 import NavBar from "@/features/pageFrame/components/NavBar";
 import ContentBox from "@/ui/components/ContentBox";
 import Button from "@/ui/components/Button";

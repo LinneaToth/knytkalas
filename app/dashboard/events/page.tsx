@@ -1,7 +1,7 @@
 import { Plus } from "lucide-react";
 import Image from "next/image";
-import { getUsersEvents } from "@/features/dashboard/services/getUsersEvents";
-import EventList from "@/features/dashboard/components/Events/EventList";
+import { getUsersEvents } from "@/features/events/services/getUsersEvents";
+import EventList from "@/features/events/components/EventList";
 import Button from "@/ui/components/Button";
 import ContentBox from "@/ui/components/ContentBox";
 
