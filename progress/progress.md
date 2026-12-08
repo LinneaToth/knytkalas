@@ -737,4 +737,8 @@ Also, had a new user test the app today. They are quite young and very well vers
 
 # [2026-12-08]
 
-My young tester uncovered a bug yesterday, showing up in prod where the server runs on UTC while my own computer does CET. I had created an event for Christmas Eve, with start time 14:30. They were in shock that the start time was way past Kalle Anka. I checked my Prisma Scheme, and it just plainly states date. Google confirms that Prisma handles all times as UTC per default. However, whenever someone enters a time through the create event form, it will just pick their local time and pass it forward. The fix is to convert to UTC before it is sent to services and dal for event creation.
+My young tester uncovered a bug yesterday, showing up in prod where the server runs on UTC while my own computer does CET. I had created an event for Christmas Eve, with start time 14:30. They were in shock that the start time was way past Kalle Anka. I checked my Prisma schema, and it just plainly states date. Google confirms that Prisma handles all times as UTC per default. However, whenever someone enters a time through the create event form, the form sends the time without a timezone. The fix was to convert to UTC before it is sent to services and dal for event creation, and to add timezone to server formatting functions.
+
+Also. I was writing my report, and came to the topic of discussing the architecture. I have a solid structure in place, but have managed to cluster far too much in a bloated "dashboard" feature. This is now remedied, by breaking out guests, account, invites, contributions and events. There are some interfeatural dependencies. They only go one way though, and the main composition between features happens on page-level.
+
+![features structure before and after](./img/27.png)

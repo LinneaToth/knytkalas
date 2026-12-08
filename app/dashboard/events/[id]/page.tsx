@@ -1,11 +1,11 @@
 import { notFound } from "next/navigation";
 
-import EventDetails from "@/features/dashboard/components/Events/EventDetails";
-import { getEventDetails } from "@/features/dashboard/services/getEventDetails";
-import { getContributionsByEvent } from "@/features/dashboard/services/getContributionsByEvent";
-import ResponseDetails from "@/features/dashboard/components/Events/ResponseDetails";
-import GuestDetails from "@/features/dashboard/components/Guests/GuestsDetails";
-import ContributionsDetails from "@/features/dashboard/components/Contributions/ContributionsDetails";
+import EventDetails from "@/features/events/components/EventDetails";
+import { getEventDetails } from "@/features/events/services/getEventDetails";
+import { getContributionsByEvent } from "@/features/contributions/services/getContributionsByEvent";
+import ResponseDetails from "@/features/invites/components/ResponseDetails";
+import GuestDetails from "@/features/guests/components/GuestsDetails";
+import ContributionsDetails from "@/features/contributions/components/ContributionsDetails";
 import { getCurrentUser } from "@/features/auth/services/getCurrentUser";
 
 export default async function Page({

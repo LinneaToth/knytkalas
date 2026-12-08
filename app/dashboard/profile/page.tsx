@@ -2,9 +2,9 @@ import { getCurrentUser } from "@/features/auth/services/getCurrentUser";
 import ContentBox from "@/ui/components/ContentBox";
 import { redirect } from "next/navigation";
 import { User, Utensils } from "lucide-react";
-import IssuePills from "@/features/dashboard/components/Contributions/IssuePills";
+import IssuePills from "@/features/contributions/components/IssuePills";
 
-import DeleteAccountButton from "@/features/dashboard/components/DeleteAccountButton";
+import DeleteAccountButton from "@/features/account/components/DeleteAccountButton";
 
 export default async function ProfilePage() {
   const currentUser = await getCurrentUser();

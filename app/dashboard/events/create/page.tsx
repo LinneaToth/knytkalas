@@ -1,4 +1,4 @@
-import CreateEvent from "@/features/dashboard/components/Events/CreateEvent";
+import CreateEvent from "@/features/events/components/CreateEvent";
 import ContentBox from "@/ui/components/ContentBox";
 
 export default async function CreateEventPage() {
