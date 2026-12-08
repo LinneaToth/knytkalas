@@ -106,30 +106,32 @@ export default function GuestList({ guests, role, hostId }: Props) {
                 )}
               </div>
             </section>
-            {/* Explicit placement: the button comes before the status in the code but sits below it on mobile */}
-            {role === "host" && guest.status === "PENDING" && (
-              <div className="col-start-1 row-start-2 sm:col-start-2 sm:row-start-1">
-                <button
-                  className={`text-primary-darkest border-primary-darkest flex h-fit cursor-pointer items-center justify-center rounded-xl border p-3 px-2 py-1 text-center text-xs text-[11px] font-medium shadow-sm transition-all duration-20 ${
-                    isCopied
-                      ? "border-success bg-success/10 text-success"
-                      : "bg-card-background hover:bg-gray-50"
-                  }`}
-                  onClick={() => handleCopy(guest.inviteId)}
-                  disabled={isCopied || isCopying}
-                >
-                  {isCopied ? (
-                    <>
-                      <Check size="12" /> Copied!
-                    </>
-                  ) : (
-                    <>
-                      <Link size="12" /> Copy invite link
-                    </>
-                  )}
-                </button>
-              </div>
-            )}
+
+            {role === "host" &&
+              guest.status === "PENDING" &&
+              guest.id === null && (
+                <div className="col-start-1 row-start-2 sm:col-start-2 sm:row-start-1">
+                  <button
+                    className={`text-primary-darkest border-primary-darkest flex h-fit cursor-pointer items-center justify-center rounded-xl border p-3 px-2 py-1 text-center text-xs text-[11px] font-medium shadow-sm transition-all duration-20 ${
+                      isCopied
+                        ? "border-success bg-success/10 text-success"
+                        : "bg-card-background hover:bg-gray-50"
+                    }`}
+                    onClick={() => handleCopy(guest.inviteId)}
+                    disabled={isCopied || isCopying}
+                  >
+                    {isCopied ? (
+                      <>
+                        <Check size="12" /> Copied!
+                      </>
+                    ) : (
+                      <>
+                        <Link size="12" /> Copy invite link
+                      </>
+                    )}
+                  </button>
+                </div>
+              )}
             <div className="col-start-2 row-start-1 sm:col-start-3">
               <ResponseStatus status={guest.status} />
             </div>

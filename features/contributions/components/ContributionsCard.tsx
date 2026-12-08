@@ -71,7 +71,7 @@ export default function ContributionsCard({
   //All hooks are called above this line, so the early return never changes the order React sees them in
   if (isEditing) {
     return (
-      <li className="border-primary bg-card-background/60 relative flex flex-col gap-3 rounded-2xl border p-5 shadow">
+      <li className="border-primary bg-card-background/60 relative flex flex-col gap-3 border-b p-5 last:border-b-0">
         <ContributionForm
           handleFormAction={saveAction}
           mode="edit"
@@ -99,7 +99,7 @@ export default function ContributionsCard({
 
   return (
     <li
-      className={`flex flex-col gap-5 rounded-2xl border p-5 shadow ${issuesFound.length > 0 ? "border-error bg-error/10" : "border-primary bg-card-background/60"}`}
+      className={`flex flex-col gap-3 border-b px-5 py-3 last:border-b-0 ${issuesFound.length > 0 ? "border-error bg-error/10" : "border-primary bg-card-background/60"}`}
     >
       <header className="flex justify-between">
         <h3>

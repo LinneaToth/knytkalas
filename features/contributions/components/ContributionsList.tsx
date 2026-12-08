@@ -32,7 +32,7 @@ export default function ContributionsList({
         <Button
           hoverMove={false}
           size="sm"
-          variant={sortBy === "category" ? "dark" : "secondary"}
+          variant={sortBy === "category" ? "dark" : "light"}
           onClick={() => setSortBy("category")}
         >
           Categories
@@ -46,9 +46,9 @@ export default function ContributionsList({
           User
         </Button>
       </div>
-      <ul className="mt-8 flex flex-col gap-3">
-        {shownContributions ? (
-          shownContributions.map((contribution) => {
+      {shownContributions && shownContributions.length > 0 ? (
+        <ul className="border-primary mt-8 flex flex-col overflow-hidden rounded-3xl border">
+          {shownContributions.map((contribution) => {
             const issuesFound = [
               ...new Set(avoids).intersection(
                 new Set(contribution.contribution.contains),
@@ -63,11 +63,11 @@ export default function ContributionsList({
                 eventHasBeen={eventHasBeen}
               />
             );
-          })
-        ) : (
-          <p>No contributions are listed for this event</p>
-        )}
-      </ul>
+          })}
+        </ul>
+      ) : (
+        <p className="mt-8">No contributions are listed for this event</p>
+      )}
     </section>
   );
 }
