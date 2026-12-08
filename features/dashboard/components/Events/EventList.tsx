@@ -21,8 +21,12 @@ export default function EventList({ events }: Props) {
           <EventCard
             key={event.id}
             event={event}
-            dateString={event.date.toLocaleDateString("sv-SE")} //passed as prop to remedy hydration error
-            timeString={event.date.toLocaleTimeString("sv-SE").slice(0, -3)} //passed as prop to remedy hydration error
+            dateString={event.date.toLocaleDateString("sv-SE", {
+              timeZone: "Europe/Stockholm",
+            })} //passed as prop to remedy hydration error
+            timeString={event.date
+              .toLocaleTimeString("sv-SE", { timeZone: "Europe/Stockholm" })
+              .slice(0, -3)} //passed as prop to remedy hydration error
           />
         </Link>
       ))}

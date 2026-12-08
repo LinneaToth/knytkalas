@@ -41,8 +41,14 @@ export default async function Page({
         <section className="col-span-3 flex min-h-0 flex-col gap-5 md:col-start-1 md:row-start-1 lg:col-span-2">
           <EventDetails
             event={event}
-            date={event.date.toLocaleDateString("sv-SE")}
-            time={event.date.toLocaleTimeString("sv-SE").slice(0, -3)}
+            date={event.date.toLocaleDateString("sv-SE", {
+              timeZone: "Europe/Stockholm",
+            })}
+            time={event.date
+              .toLocaleTimeString("sv-SE", {
+                timeZone: "Europe/Stockholm",
+              })
+              .slice(0, -3)}
             role={role}
           />{" "}
           <div className="lg:hidden">

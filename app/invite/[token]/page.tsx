@@ -96,7 +96,9 @@ export default async function Page({
 
           <p className="flex gap-3">
             <CalendarDays />
-            {event.date.toDateString()}
+            {event.date.toLocaleDateString("sv-SE", {
+              timeZone: "Europe/Stockholm",
+            })}
           </p>
           <p className="flex gap-3">
             <Clock10 />
@@ -104,6 +106,7 @@ export default async function Page({
             {event.date.toLocaleTimeString([], {
               hour: "numeric",
               minute: "2-digit",
+              timeZone: "Europe/Stockholm",
             })}
           </p>
           <p className="flex gap-3">

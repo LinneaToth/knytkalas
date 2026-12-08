@@ -47,6 +47,8 @@ export default function EventDetails({ event, date, time, role }: Props) {
 
   //Called by useActionState when the form is submitted. Expected errors are returned (with what the user typed) and end up in saveState, thrown ones reach the nearest error boundary
   const handleSave = async (prevState: SaveState, formData: FormData) => {
+    const localDate = String(formData.get("date")); //The user's time is local to wherever they are browsing from
+    formData.set("date", new Date(localDate).toISOString()); //Before being sent further down the pipeline, the date is converted to UTC to prevent mismatches later on
     const updateResult = await updateEvent(event.id, formData);
     if (updateResult?.error) return updateResult;
     setIsEditing(false);

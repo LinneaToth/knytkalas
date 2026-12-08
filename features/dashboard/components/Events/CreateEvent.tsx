@@ -9,6 +9,8 @@ type CreateState = { error: string; fields: EventFormFields } | undefined;
 export default function CreateEvent() {
   //On success createEvent redirects to the new event, so the state only ever holds an expected error
   const handleCreate = async (prevState: CreateState, formData: FormData) => {
+    const localDate = String(formData.get("date")); //The user's time is local to wherever they are browsing from
+    formData.set("date", new Date(localDate).toISOString()); //Before being sent further down the pipeline, the date is converted to UTC to prevent mismatches later on
     return await createEvent(formData);
   };
 

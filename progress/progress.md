@@ -734,3 +734,7 @@ The forms were a bit wonky. They share size and styling now at least. Claude got
 Clicked around and tested the app on my own. I had two buttons on the invite; one leading to sign up and one to sign in. Thing is, both these screens requires the user to click the GoogleLogInButton I made. So it seemed reasonable that here was a click to be saved.
 
 Also, had a new user test the app today. They are quite young and very well versed in using their phone. They received the link, and not even a minute later they had added their first contribution. "This was extremely easy", was their verdict.
+
+# [2026-12-08]
+
+My young tester uncovered a bug yesterday, showing up in prod where the server runs on UTC while my own computer does CET. I had created an event for Christmas Eve, with start time 14:30. They were in shock that the start time was way past Kalle Anka. I checked my Prisma Scheme, and it just plainly states date. Google confirms that Prisma handles all times as UTC per default. However, whenever someone enters a time through the create event form, it will just pick their local time and pass it forward. The fix is to convert to UTC before it is sent to services and dal for event creation.
