@@ -58,7 +58,7 @@ export default function ContributionsList({
                 key={heading}
                 className="border-primary border-b last:border-b-0"
               >
-                <h3 className="border-primary text-primary-darkest border-b pt-5 pb-2 pl-5">
+                <h3 className="bg-primary/50 border-primary text-foreground border-b pt-5 pb-2 pl-5">
                   {sortBy === "category" ? capitalize(heading) : heading} -{" "}
                   {items.length}
                 </h3>

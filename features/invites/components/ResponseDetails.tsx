@@ -30,7 +30,7 @@ export default function ResponseDetails({ role, event }: Props) {
 
   return (
     <ContentBox styling="gap-3" glass={true}>
-      <h2 className="uppercase">Status</h2>
+      <h2 className="text-h2 uppercase">Status</h2>
       <p>
         {role === "host"
           ? `You ${eventHasBeen ? "were" : "are"} arranging this event and ${statusMessage}`

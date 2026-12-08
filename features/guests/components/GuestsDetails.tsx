@@ -37,7 +37,7 @@ export default function GuestsDetails({ event, role }: Props) {
   return (
     <ContentBox styling="gap-8" glass={true}>
       <header className="flex items-center justify-between">
-        <h2 className="uppercase">Guest list</h2>
+        <h2 className="text-h2 uppercase">Guest list</h2>
         <button
           onClick={() => setIsExpanded(!isExpanded)}
           className="flex transition-transform duration-200 hover:cursor-pointer"
