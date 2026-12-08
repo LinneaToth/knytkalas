@@ -84,7 +84,7 @@ export default function EventDetails({ event, date, time, role }: Props) {
 
   return (
     <ContentBox styling="flex flex-col gap-5 md:col-span-2" glass={true}>
-      <h2 className="uppercase">
+      <h2 className="text-h2 uppercase">
         {eventHasBeen && !event.deletedAt && `We hope you had a good time!`}
         {event.deletedAt && "Cancelled event"}
         {!eventHasBeen && !event.deletedAt && "When & Where"}

@@ -742,3 +742,9 @@ My young tester uncovered a bug yesterday, showing up in prod where the server r
 Also. I was writing my report, and came to the topic of discussing the architecture. I have a solid structure in place, but have managed to cluster far too much in a bloated "dashboard" feature. This is now remedied, by breaking out guests, account, invites, contributions and events. There are some interfeatural dependencies. They only go one way though, and the main composition between features happens on page-level.
 
 ![features structure before and after](./img/27.png)
+
+Oh, and I accidentally spent my evening redoing the contributions list. The cards took up way too much space once people started adding stuff.
+
+| Before                 | After                 |
+| ---------------------- | --------------------- |
+| ![Cards](./img/28.png) | ![Rows](./img/29.png) |

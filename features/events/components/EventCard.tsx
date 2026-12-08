@@ -43,7 +43,7 @@ export default function EventCard({ event, dateString, timeString }: Props) {
         className={`text-foreground grid flex-1 grid-cols-2 grid-rows-[repeat(4,auto)] gap-3 md:grid-rows-[repeat(3,auto)]`}
       >
         <header className="col-span-2 col-start-1 row-span-1 row-start-1 flex flex-col">
-          <h2 className="uppercase">{occasion}</h2>
+          <h2 className="text-h2 uppercase">{occasion}</h2>
           {event.role === "guest" && <h3>Hosted by {event.hostName}</h3>}{" "}
           <p className="mt-5">{description}</p>{" "}
         </header>{" "}

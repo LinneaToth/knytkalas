@@ -73,7 +73,6 @@ export default function GuestList({ guests, role, hostId }: Props) {
         const isCopied = copiedId === guest.inviteId;
         const formattedAllergies = formatAllergies(guest.allergies);
 
-        //Card grid: name | status on mobile with the copy link below the name, name | copy link | status from sm. Allergies span the full bottom row
         return (
           <div
             key={"invID" + guest.inviteId}
@@ -93,53 +92,51 @@ export default function GuestList({ guests, role, hostId }: Props) {
                     <>+ {guest.totalGuests - 1} extra </>
                   )}
                 </p>{" "}
-                {role === "host" && guest.id !== hostId && (
-                  <button
-                    className="text-secondary flex h-8 cursor-pointer items-center justify-center rounded-xl text-center text-xs font-medium transition-all duration-20 disabled:cursor-not-allowed disabled:opacity-60"
-                    onClick={() =>
-                      handleUninvite(guest.inviteId, guest.guestName)
-                    }
-                    disabled={pending}
-                  >
-                    <X size="20" />
-                  </button>
-                )}
               </div>
             </section>
 
-            {role === "host" &&
-              guest.status === "PENDING" &&
-              guest.id === null && (
-                <div className="col-start-1 row-start-2 sm:col-start-2 sm:row-start-1">
-                  <button
-                    className={`text-primary-darkest border-primary-darkest flex h-fit cursor-pointer items-center justify-center rounded-xl border p-3 px-2 py-1 text-center text-xs text-[11px] font-medium shadow-sm transition-all duration-20 ${
-                      isCopied
-                        ? "border-success bg-success/10 text-success"
-                        : "bg-card-background hover:bg-gray-50"
-                    }`}
-                    onClick={() => handleCopy(guest.inviteId)}
-                    disabled={isCopied || isCopying}
-                  >
-                    {isCopied ? (
-                      <>
-                        <Check size="12" /> Copied!
-                      </>
-                    ) : (
-                      <>
-                        <Link size="12" /> Copy invite link
-                      </>
-                    )}
-                  </button>
-                </div>
+            <div className="col-start-2 row-start-1 flex items-center gap-3 sm:col-start-3">
+              {role === "host" &&
+                guest.status === "PENDING" &&
+                guest.id === null && (
+                  <div className="col-start-1 row-start-2 sm:col-start-2 sm:row-start-1">
+                    <button
+                      className={`border-primary-darkest flex h-fit cursor-pointer items-center justify-center rounded-xl border p-3 px-2 py-1 text-center text-xs text-[11px] font-medium shadow-sm transition-all duration-20 ${
+                        isCopied
+                          ? "border-success bg-success/10 text-success"
+                          : "bg-primary-darkest text-foreground-light hover:bg-primary-darkest/95"
+                      }`}
+                      onClick={() => handleCopy(guest.inviteId)}
+                      disabled={isCopied || isCopying}
+                    >
+                      {isCopied ? (
+                        <>
+                          <Check size="12" /> Copied!
+                        </>
+                      ) : (
+                        <>Copy invite link</>
+                      )}
+                    </button>
+                  </div>
+                )}
+              <ResponseStatus status={guest.status} />{" "}
+              {role === "host" && guest.id !== hostId && (
+                <button
+                  className="text-secondary flex h-8 cursor-pointer items-center justify-center rounded-xl text-center text-xs font-medium transition-all duration-20 disabled:cursor-not-allowed disabled:opacity-60"
+                  onClick={() =>
+                    handleUninvite(guest.inviteId, guest.guestName)
+                  }
+                  disabled={pending}
+                >
+                  <X size="20" />
+                </button>
               )}
-            <div className="col-start-2 row-start-1 sm:col-start-3">
-              <ResponseStatus status={guest.status} />
             </div>
             {guest.allergies.length > 0 && (
               <div className="col-span-full">
                 <IssuePills
-                  alertIssues={formattedAllergies}
-                  otherIssues={[]}
+                  alertIssues={[]}
+                  otherIssues={formattedAllergies}
                   justify="start"
                 />
               </div>

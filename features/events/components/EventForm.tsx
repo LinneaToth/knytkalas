@@ -25,7 +25,7 @@ export default function EventForm({
         "flex w-full cursor-pointer flex-col items-start justify-start gap-5"
       }
     >
-      {mode === "edit" && <h2 className="uppercase">Edit event</h2>}
+      {mode === "edit" && <h2 className="text-h2 uppercase">Edit event</h2>}
       <label htmlFor="occasion">Occasion *</label>
       <input
         type="text"

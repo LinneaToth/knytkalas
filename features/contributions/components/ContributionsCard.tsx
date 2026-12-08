@@ -97,7 +97,7 @@ export default function ContributionsCard({
 
   return (
     <article
-      className={`flex flex-col gap-3 border-b p-5 last:border-b-0 ${issuesFound.length > 0 ? "border-error bg-error/10" : "border-primary bg-card-background/60"}`}
+      className={`border-primary bg-card-background/60 flex flex-col gap-3 border-b p-5 last:border-b-0`}
     >
       <header className="flex justify-between">
         <h4>{contribution.contribution.name}</h4>
