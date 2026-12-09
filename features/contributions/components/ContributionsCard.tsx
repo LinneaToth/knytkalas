@@ -69,7 +69,7 @@ export default function ContributionsCard({
 
   if (isEditing) {
     return (
-      <article className="border-primary bg-card-background/60 relative flex flex-col gap-3 border-b p-5 last:border-b-0">
+      <article className="border-primary/60 bg-card-background/60 relative flex flex-col gap-3 border-b p-5 last:border-b-0">
         <ContributionForm
           handleFormAction={saveAction}
           mode="edit"
@@ -97,7 +97,7 @@ export default function ContributionsCard({
 
   return (
     <article
-      className={`border-primary bg-card-background/60 flex flex-col gap-3 border-b p-5 last:border-b-0`}
+      className={`border-primary/60 bg-card-background/60 flex flex-col gap-3 border-b p-5 last:border-b-0`}
     >
       <header className="flex justify-between">
         <h4>{contribution.contribution.name}</h4>

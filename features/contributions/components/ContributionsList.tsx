@@ -56,11 +56,11 @@ export default function ContributionsList({
             return (
               <li
                 key={heading}
-                className="border-primary border-b last:border-b-0"
+                className="border-primary/40 border-b last:border-b-0"
               >
-                <h3 className="bg-primary/50 border-primary text-foreground border-b pt-5 pb-2 pl-5">
-                  {sortBy === "category" ? capitalize(heading) : heading} -{" "}
-                  {items.length}
+                <h3 className="bg-primary/40 border-primary text-foreground border-b pt-5 pb-2 pl-5 uppercase">
+                  {heading} - {items.length}
+                  <span className="lowercase"> contributions</span>
                 </h3>
 
                 {items.map((contribution) => {
