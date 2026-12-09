@@ -3,7 +3,7 @@
 import { useState, useTransition } from "react";
 import ResponseStatus from "@/features/events/components/ResponseStatus";
 import { uninviteGuest } from "../services/uninviteGuest";
-import { Link, Check, X } from "lucide-react";
+import { Check, X } from "lucide-react";
 import { getInviteLink } from "@/features/invites/services/getInviteLink";
 import type { IssueType } from "@/generated/prisma";
 import IssuePills from "@/features/contributions/components/IssuePills";

@@ -8,12 +8,12 @@ export const metadata: Metadata = {
 export default function PrivacyPage() {
   return (
     <InfoPage title="Privacy Policy">
-      <p>Last updated: 2026-09-06</p>
+      <p>Last updated: 2026-12-09</p>
       <p>
         Knytkalas.net is a student project built as part of a higher vocational
-        education (in Swedish "Yrkeshögskola, YH") graduation project. This
-        policy explains what personal data is collected when you use it, and how
-        it's handled.
+        education (in Swedish `&ldquo;`Yrkeshögskola, YH`&ldquo;`) examination
+        project. This policy explains what personal data is collected when you
+        use it, and how it`&apos;`s handled.
       </p>
       <ol className="flex list-decimal flex-col gap-3">
         <li>
@@ -35,8 +35,8 @@ export default function PrivacyPage() {
             </li>
             <li>
               Guest and invite data — If you invite someone, we store the
-              guest's name, their RSVP status, and how many guests they are
-              bringing.
+              guest`&apos;`s name, their RSVP status, and how many guests they
+              are bringing.
             </li>
             <li>
               Contribution data — If you or a guest signs up to bring something,
@@ -63,10 +63,6 @@ export default function PrivacyPage() {
             <li>
               To let hosts organize events and guests coordinate contributions
               (contract necessity)
-            </li>
-            <li>
-              To keep Knytkalas.net secure (legitimate interest — e.g.
-              session/IP logging to detect abuse)
             </li>
           </ul>
         </li>
@@ -97,29 +93,21 @@ export default function PrivacyPage() {
             </li>
             <li>
               Delete your account, which removes your personal data from our
-              systems (subject to what's needed to keep other users' events
-              consistent, e.g. an event you attended may keep a record that a
-              guest attended without your full profile).
-            </li>
-            <li>
-              Contact us to request a copy of your data, ask us to correct it,
-              or raise any other data protection question.
-            </li>
-            <li>
-              Lodge a complaint with your local data protection authority (in
-              Sweden: Integritetsskyddsmyndigheten, imy.se).
+              systems (subject to what`&apos;`s needed to keep other
+              users`&apos;` events consistent, e.g. an event you attended may
+              keep a record that a guest attended without your full profile).
             </li>
           </ul>
         </li>
         <li>
-          <h2 className="text-h2">Children</h2> This Service isn't directed at
-          children and isn't intended for users under 13 (or the minimum age
-          required by Google's own terms).
+          <h2 className="text-h2">Children</h2> This Service isn`&apos;`t
+          directed at children and isn`&apos;`t intended for users under 13 (or
+          the minimum age required by Google`&apos;`s own terms).
         </li>
         <li>
           <h2 className="text-h2">Changes</h2> We may update this policy as
-          Knytkalas.net changes. We will update the "last updated" date above
-          when we do.
+          Knytkalas.net changes. We will update the `&quot;`last updated`&quot;`
+          date above when we do.
         </li>
       </ol>
     </InfoPage>

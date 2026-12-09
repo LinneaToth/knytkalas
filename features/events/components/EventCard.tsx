@@ -1,13 +1,7 @@
 "use client";
 import { useLinkStatus } from "next/link";
 import { getUsersEvents } from "../services/getUsersEvents";
-import {
-  Watch,
-  CalendarDays,
-  MapPin,
-  ChevronRight,
-  Utensils,
-} from "lucide-react";
+import { Watch, CalendarDays, MapPin, Utensils } from "lucide-react";
 import ResponseStatus from "./ResponseStatus";
 import ContentBox from "@/ui/components/ContentBox";
 import Pill from "@/ui/components/Pill";
