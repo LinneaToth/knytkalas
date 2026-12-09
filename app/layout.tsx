@@ -35,9 +35,9 @@ export default async function RootLayout({
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${poppins.variable} ${bagelFatOne.variable} ${tienne.variable} scroll-smooth antialiased`}
+      className={`${poppins.variable} ${bagelFatOne.variable} ${tienne.variable} overscroll-y-none scroll-smooth antialiased`}
     >
-      <body className="flex h-screen w-full flex-col justify-between bg-[url('/graphics/bg.svg')] bg-cover bg-fixed">
+      <body className="flex min-h-dvh w-full flex-col justify-between bg-[url('/graphics/bg.svg')] bg-cover bg-fixed">
         {children}
       </body>
     </html>
