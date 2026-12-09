@@ -1,5 +1,5 @@
 "use client";
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 import { useSession } from "@/data/auth/auth-client";
 import Form from "next/form";
 import { onboard } from "../services/onboard";
@@ -17,6 +17,7 @@ export default function OnboardingForm({ callbackUrl = "/dashboard" }: Props) {
   const router = useRouter();
   const url = isPathSafe(callbackUrl) ? callbackUrl : "/dashboard";
   const [state, dispatch, pending] = useActionState(handleAction, undefined);
+  const [step, setStep] = useState(1);
 
   async function handleAction(
     prevState: { error: string } | undefined,
@@ -48,45 +49,69 @@ export default function OnboardingForm({ callbackUrl = "/dashboard" }: Props) {
         action={dispatch}
         className="flex w-full flex-col items-start justify-start gap-5"
       >
-        <div className="flex w-full flex-col gap-1">
-          <label htmlFor="name" className="mr-auto font-medium">
-            Name
-          </label>
-          <input
-            id="name"
-            name="name"
-            placeholder="Enter your name"
-            className="input-field"
-          />
-        </div>
-        <div className="flex w-full flex-col gap-1">
-          <label className="mr-auto font-medium">Dietary Restrictions</label>
-          <div className="grid grid-cols-2 gap-2">
-            {Object.values(IssueType).map((issue) => {
-              return (
-                <label
-                  htmlFor={issue.toLowerCase()}
-                  key={issue + "-key"}
-                  className="flex cursor-pointer items-center gap-2"
-                >
-                  <input
-                    id={issue.toLowerCase()}
-                    type="checkbox"
-                    className="accent-primary-darkest size-4 cursor-pointer"
-                    name="avoids"
-                    value={issue}
-                  />
-                  <span className="text-sm">
-                    {issue === "ANIMALBASED" ? "VEGAN" : issue}
-                  </span>
-                </label>
-              );
-            })}
+        {" "}
+        {step === 1 && (
+          <div className="flex w-full flex-col gap-1">
+            <label htmlFor="name" className="mr-auto font-medium">
+              Name
+            </label>
+            <input
+              id="name"
+              name="name"
+              placeholder="Enter your name"
+              className="input-field"
+            />
+            <Button
+              onClick={() => setStep(2)}
+              width="full"
+              size="sm"
+              variant="dark"
+              className="mt-4"
+            >
+              Next
+            </Button>
           </div>
-        </div>
-        <Button type="submit" width="full" loading={pending}>
-          {pending ? "Joining the party..." : "Join the party!"}
-        </Button>
+        )}
+        {step === 2 && (
+          <>
+            <div className="flex w-full flex-col gap-1">
+              <label className="mr-auto font-medium">
+                Dietary Restrictions
+              </label>
+              <div className="grid grid-cols-2 gap-2">
+                {Object.values(IssueType).map((issue) => {
+                  return (
+                    <label
+                      htmlFor={issue.toLowerCase()}
+                      key={issue + "-key"}
+                      className="flex cursor-pointer items-center gap-2"
+                    >
+                      <input
+                        id={issue.toLowerCase()}
+                        type="checkbox"
+                        className="accent-primary-darkest size-4 cursor-pointer"
+                        name="avoids"
+                        value={issue}
+                      />
+                      <span className="text-sm">
+                        {issue === "ANIMALBASED" ? "VEGAN" : issue}
+                      </span>
+                    </label>
+                  );
+                })}
+              </div>
+            </div>
+
+            <Button
+              type="submit"
+              width="full"
+              loading={pending}
+              variant="primary"
+            >
+              {pending ? "Joining the party..." : "Join the party!"}
+            </Button>
+          </>
+        )}
       </Form>
     </>
   );
