@@ -21,7 +21,7 @@ const bagelFatOne = Bagel_Fat_One({
 });
 
 export const metadata: Metadata = {
-  title: "Knytkalas - your effortless potluck planner",
+  title: "Knytkalas - Your all in one potluck planner",
   description: "Easy coordination of guests and dishes",
   icons: "/graphics/logo.svg",
 };
