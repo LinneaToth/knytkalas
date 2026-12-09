@@ -79,7 +79,7 @@
 }
 
 @utility text-h2 {
-  @apply text-lg font-bold text-primary-darkest text-center lg:text-start w-full uppercase;
+  @apply text-lg font-bold text-primary-darkest text-start w-full uppercase;
 }
 
 

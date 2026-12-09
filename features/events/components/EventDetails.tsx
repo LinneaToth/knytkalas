@@ -89,6 +89,7 @@ export default function EventDetails({ event, date, time, role }: Props) {
         {event.deletedAt && "Cancelled event"}
         {!eventHasBeen && !event.deletedAt && "When & Where"}
       </h2>
+      <p>Hosted by: {role === "host" ? "You! " : event.hostName}</p>
 
       {event.description && <p>{event.description}</p>}
       <article className="flex w-full flex-col items-stretch gap-3 py-5 xl:flex-row">
@@ -117,7 +118,6 @@ export default function EventDetails({ event, date, time, role }: Props) {
         </div>
       </article>
 
-      <p>Hosted by: {role === "host" ? "You! " : event.hostName}</p>
       {role === "host" && !eventHasBeen && (
         <div className="flex w-full justify-end gap-3">
           <Button

@@ -54,10 +54,9 @@ export default function GuestsDetails({ event, role }: Props) {
         </button>
       </header>
 
-      {/* Outside the collapsible part, so the bar and counter are still shown when the list is hidden */}
       <PercentageBar data={guestData} />
-      <p>
-        Attending: {event.guestsAccepted} /{" "}
+      <p className="-mt-3">
+        Going: {event.guestsAccepted} /{" "}
         {event.guestsAccepted + event.guestsPending + event.guestsDeclined}
       </p>
 
@@ -72,11 +71,7 @@ export default function GuestsDetails({ event, role }: Props) {
         {/* overflow-hidden also clips focus rings. -mx-1 widens the clipping area and px-1 inside moves the content back, so rings at the edges get room. pb-1 does the same at the bottom and collapses with the rest */}
         <div className="-mx-1 overflow-hidden">
           <div className="flex flex-col gap-8 px-1 pt-8 pb-1">
-            <GuestList
-              guests={event.guests}
-              role={role}
-              hostId={event.hostId}
-            />
+            <GuestList guests={event.guests} role={role} />
             {role === "host" && !event.deletedAt && !eventHasBeen && (
               <CreateInvite eventId={event.id} />
             )}

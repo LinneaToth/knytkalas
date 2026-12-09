@@ -748,3 +748,9 @@ Oh, and I accidentally spent my evening redoing the contributions list. The card
 | Before                 | After                 |
 | ---------------------- | --------------------- |
 | ![Cards](./img/28.png) | ![Rows](./img/29.png) |
+
+# [2026-12-09]
+
+Fixed some linting errors. Updated metadata. Looked at the onboarding in phone and decided to split it in two steps, to make it less overwhelming.
+
+Styled and grouped the guest list in a similar fashion to what I did yesterday with the contributions.
