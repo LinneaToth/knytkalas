@@ -1,3 +1,5 @@
+//Checks if value is a valid IssueType
+
 import { IssueType } from "@/generated/prisma";
 const issues = Object.values(IssueType);
 const issueSet = new Set<string>(issues);

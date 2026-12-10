@@ -1,18 +1,16 @@
+//Returns the number of guests who has a certain response status
+
+import { RsvpStatus } from "@/generated/prisma";
+
 type EventWithInvites = {
-  invites: { status: string; totalGuests: number }[];
+  invites: { status: RsvpStatus; totalGuests: number }[];
 };
 
-export const countGuests = (
-  response: string,
-  event: EventWithInvites,
-): number => {
-  return event.invites.reduce(
-    (guests: number, invite: (typeof event.invites)[number]) => {
-      if (invite.status === response) {
-        return guests + (invite.totalGuests || 0);
-      }
-      return guests;
-    },
-    0,
-  );
+export const countGuests = (response: RsvpStatus, event: EventWithInvites) => {
+  return event.invites.reduce((guests, invite) => {
+    if (invite.status === response) {
+      return guests + (invite.totalGuests || 0);
+    }
+    return guests;
+  }, 0);
 };

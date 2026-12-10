@@ -6,7 +6,6 @@ import { useState } from "react";
 import Button from "@/ui/components/Button";
 import ContributionsCard from "./ContributionsCard";
 import { groupContributions } from "../utils/groupContributions";
-import { capitalize } from "@/utils/capitalize";
 
 type Props = {
   contributions: Awaited<ReturnType<typeof getContributionsByEvent>>;
