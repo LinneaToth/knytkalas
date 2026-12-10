@@ -2,7 +2,6 @@ import "server-only";
 
 import { getCurrentUserId } from "@/features/auth/services/getCurrentUserId";
 import { getEvent } from "@/data/dal/event/getEvent";
-import { getUser } from "@/data/dal/user/getUser";
 import { getInvitesByEvent } from "@/data/dal/invite/getInvitesByEvent";
 
 export const getEventDetails = async (eventId: number) => {
@@ -14,10 +13,6 @@ export const getEventDetails = async (eventId: number) => {
 
   const event = await getEvent(eventId);
   if (!event) return null; //Plain old 404
-
-  const host = await getUser(event.hostId);
-  if (!host) throw new Error("Event host not found"); //Data is broken if event doesnt have a host; which is an unexpected error that warrants a throw
-  const hostName = host.name;
 
   const relatedInvites = await getInvitesByEvent(eventId);
 
@@ -35,7 +30,6 @@ export const getEventDetails = async (eventId: number) => {
 
   const eventDetails = {
     ...event,
-    hostName: hostName,
     guests: guests,
     status: userInvite?.status,
     userInviteId: userInvite?.id,

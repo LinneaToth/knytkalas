@@ -9,7 +9,7 @@ export const updateContribution = async (
   id: number,
   contributionData: ContributionUpdateData,
 ) => {
-  return await prisma.contribution.update({
+  await prisma.contribution.update({
     where: { id: id },
     data: contributionData,
   });

@@ -1,12 +1,12 @@
 "use server";
 import { createContribution as createContributionDAL } from "@/data/dal/contribution/createContribution";
-import type { CategoryType, Contribution, IssueType } from "@/generated/prisma";
+import type { CategoryType, IssueType } from "@/generated/prisma";
 import { getCurrentUser } from "@/features/auth/services/getCurrentUser";
 import { getInvite } from "@/data/dal/invite/getInvite";
 import { contributionsIssuesFormatter } from "../utils/contributionsIssuesFormatter";
 import { revalidatePath } from "next/cache";
 
-type StateType = { ok?: boolean; contribution?: Contribution; error?: string };
+type StateType = { ok?: boolean; error?: string };
 
 export const createContribution = async (
   prevState: StateType,
@@ -38,7 +38,6 @@ export const createContribution = async (
     revalidatePath(`/dashboard/events/${contribution.invite.eventId}`);
     return {
       ok: true,
-      contribution,
     };
   } catch {
     return {

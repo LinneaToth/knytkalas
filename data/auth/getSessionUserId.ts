@@ -1,3 +1,5 @@
+//returns info on who is currently using the app; either the id of the signed in user or null if none is found
+
 import "server-only";
 import { cache } from "react";
 import { auth } from "./auth";

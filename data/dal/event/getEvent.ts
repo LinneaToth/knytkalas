@@ -21,16 +21,7 @@ export const getEvent = async (id: number) => {
           name: true,
         },
       },
-      invites: {
-        select: {
-          id: true,
-          status: true,
-          invById: true,
-          guestId: true,
-          contributions: true,
-          totalGuests: true,
-        },
-      },
+      invites: { select: { status: true, totalGuests: true } },
     },
   });
 
@@ -50,6 +41,7 @@ export const getEvent = async (id: number) => {
     location: event.location,
     responseDeadline: event.responseDeadline,
     hostId: event.hostId,
+    hostName: event.host.name,
     deletedAt: event.deletedAt,
     guestsAccepted: totalGuestsAccepted,
     guestsPending: totalGuestsPending,

@@ -15,9 +15,7 @@ export const getEventsByUser = async (id: string, role: "host" | "guest") => {
       location: true,
       date: true,
       deletedAt: true,
-      createdAt: true,
       description: true,
-      responseDeadline: true,
       hostId: true,
       host: {
         select: {
@@ -26,18 +24,14 @@ export const getEventsByUser = async (id: string, role: "host" | "guest") => {
       },
       invites: {
         select: {
-          id: true,
           status: true,
-          invById: true,
-          guestId: true,
-          contributions: true,
           totalGuests: true,
+          guestId: true,
+          contributions: { select: { name: true } },
         },
       },
     },
   });
-
-  if (usersEvents.length === 0) return [];
 
   const usersEventsData = usersEvents.map((event) => {
     const totalGuestsAccepted = countGuests("GOING", event);
@@ -52,15 +46,16 @@ export const getEventsByUser = async (id: string, role: "host" | "guest") => {
       date: event.date,
       id: event.id,
       deletedAt: event.deletedAt,
-      invites: event.invites,
       role: id === event.hostId ? "host" : "guest",
       acceptedStatus: userInvite?.status,
+      usersContributions:
+        userInvite?.contributions.map((contribution) => contribution.name) ??
+        [],
       hostName: event.host.name,
       usersGuests: userInvite?.totalGuests ?? 1,
       guestsAccepted: totalGuestsAccepted,
       guestsPending: totalGuestsPending,
       guestsDeclined: totalGuestsDeclined,
-      userId: id,
       description: event.description,
     };
   });

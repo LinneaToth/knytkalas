@@ -1,6 +1,6 @@
 import "server-only";
 import prisma from "@/prisma/utils/prismaUtils";
-import { softDeleteEvent } from "../event/deleteEvent";
+import { softDeleteEvent } from "../event/softDeleteEvent";
 import { getEventsByUser } from "../event/getEventsByUser";
 import { getSessionUserId } from "@/data/auth/getSessionUserId";
 //Hard delete would mess up the database in terms of many hardwired relations. For GDPR and integrity reasons, personal data is scrambled. Sessions and accounts, handled by Prisma and used to identify user with auth service, are deleted.

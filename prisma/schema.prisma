@@ -7,6 +7,7 @@ datasource db {
   provider = "postgresql"
 }
 
+//some of User is added by Better Auth
 model User {
   id              String      @id @default(cuid())
   createdAt       DateTime    @default(now())
@@ -58,7 +59,7 @@ enum CategoryType {
 
 model Contribution {
   id          Int          @id @default(autoincrement())
-  invite      Invite       @relation(fields: [inviteId], references: [id], onDelete: Cascade)
+  invite      Invite       @relation(fields: [inviteId], references: [id], onDelete: Cascade) //cascade means that it is deleted if its parent invite is deleted
   inviteId    Int
   name        String
   servings    Int?
@@ -103,6 +104,7 @@ model Event {
   @@index([hostId])
 }
 
+//Below is all Better Auth's doing
 model Session {
   id        String   @id
   expiresAt DateTime

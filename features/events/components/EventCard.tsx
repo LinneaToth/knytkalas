@@ -18,11 +18,8 @@ export default function EventCard({ event, dateString, timeString }: Props) {
 
   const { occasion, deletedAt, description } = event;
 
-  const userInvite = event.invites.find(
-    (invite) => invite.guestId === event.userId,
-  );
-  const usersStatus = userInvite?.status;
-  const contributionNames = userInvite?.contributions?.map((c) => c.name) || [];
+  const usersStatus = event.acceptedStatus;
+  const contributionNames = event.usersContributions;
   const eventDeleted = event.deletedAt !== null;
 
   return (

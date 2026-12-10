@@ -1,6 +1,8 @@
+//Configuration of Better Auth
+import "server-only";
 import { betterAuth } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
-import prisma from "../../prisma/utils/prismaUtils";
+import prisma from "@/prisma/utils/prismaUtils";
 
 export const auth = betterAuth({
   baseURL: process.env.BETTER_AUTH_URL,

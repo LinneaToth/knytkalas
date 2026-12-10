@@ -2,22 +2,18 @@ import "server-only";
 
 import prisma from "@/prisma/utils/prismaUtils";
 
+//Selected columns are identical to what is stored , but they are explicitly selected though to create a DTO. If a migration later adds new columns, they are not automatically returned here.
 export const getContribution = async (id: number) => {
-  const contribution = await prisma.contribution.findUnique({
-    where: { id: id },
+  return await prisma.contribution.findUnique({
+    where: { id },
+    select: {
+      id: true,
+      inviteId: true,
+      name: true,
+      servings: true,
+      category: true,
+      contains: true,
+      description: true,
+    },
   });
-
-  if (!contribution) return null;
-
-  const contributionData = {
-    name: contribution.name,
-    id: contribution.id,
-    description: contribution.description,
-    inviteId: contribution.inviteId,
-    servings: contribution.servings,
-    category: contribution.category,
-    contains: contribution.contains,
-  };
-
-  return contributionData;
 };
