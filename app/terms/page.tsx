@@ -11,14 +11,14 @@ export default function TermsPage() {
       <p>Last updated: 2026-12-09</p>
       <p>
         These terms cover using Knytkalas.net itself — what Knytkalas.net is,
-        what`&apos;`s expected of you as a user, and what you can and
-        can`&apos;`t hold us responsible for.
+        what&apos;s expected of you as a user, and what you can and
+        can&apos;t hold us responsible for.
       </p>
       <ol className="flex list-decimal flex-col gap-3">
         <li>
           <h2 className="text-h2">Acceptance</h2>
           By creating an account or using Knytkalas.net, you agree to these
-          terms. If you don`&apos;`t agree, please don`&apos;`t use
+          terms. If you don&apos;t agree, please don&apos;t use
           Knytkalas.net.
         </li>
         <li>
@@ -74,7 +74,7 @@ export default function TermsPage() {
         </li>
         <li>
           <h2 className="text-h2">No warranty, limited liability</h2>
-          Knytkalas.net is provided `&quot;`as is`&quot;`, without warranties of
+          Knytkalas.net is provided &quot;as is&quot;, without warranties of
           any kind. To the extent allowed by law, Knytkalas.net is not liable
           for any damages or losses arising from your use of Knytkalas.net,
           including but not limited to the food.
@@ -91,7 +91,7 @@ export default function TermsPage() {
         </li>
         <li>
           <h2 className="text-h2">Changes</h2>We may update these terms as
-          Knytkalas.net changes. We will update the `&quot;`last updated`&quot;`
+          Knytkalas.net changes. We will update the &quot;last updated&quot;
           date above when I do.
         </li>
       </ol>

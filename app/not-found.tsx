@@ -26,7 +26,7 @@ export default async function NotFound() {
                 height={308}
               />
               <p className="text-center">
-                Oops! This link didn `&apos;`t bring anything to the potluck
+                Oops! This link didn&apos;t bring anything to the potluck
               </p>
               <Button href="/" variant="primary" size="lg">
                 go back home

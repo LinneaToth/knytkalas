@@ -45,27 +45,34 @@ export default function EventForm({
         defaultValue={eventData?.description}
         className="input-field"
       />
-      <label htmlFor="location">Location</label>
-      <input
-        type="text"
-        name="location"
-        id="location"
-        placeholder="Location"
-        defaultValue={eventData?.location}
-        className="input-field"
-      />
+      {/* Location and date share a row from md and up, and stack on small screens */}
+      <div className="flex w-full flex-col gap-5 md:flex-row">
+        <div className="flex w-full flex-col gap-5">
+          <label htmlFor="location">Location</label>
+          <input
+            type="text"
+            name="location"
+            id="location"
+            placeholder="Location"
+            defaultValue={eventData?.location}
+            className="input-field"
+          />
+        </div>
 
-      <label htmlFor="date">Date & start time *</label>
-      <DateField
-        type="datetime-local"
-        name="date"
-        id="date"
-        defaultValue={eventData?.date}
-        className="input-field"
-        required
-      />
+        <div className="flex w-full flex-col gap-5">
+          <label htmlFor="date">Date & start time *</label>
+          <DateField
+            type="datetime-local"
+            name="date"
+            id="date"
+            defaultValue={eventData?.date}
+            className="input-field"
+            required
+          />
+        </div>
+      </div>
 
-      <div className="flex w-full flex-col items-center gap-3 md:flex-row md:justify-center">
+      <div className="flex w-full flex-col items-center gap-3 md:flex-row md:justify-end">
         {onCancel && (
           <Button
             type="button"

@@ -757,4 +757,4 @@ Styled and grouped the guest list in a similar fashion to what I did yesterday w
 
 # [2026-12-10]
 
-Planned to dedicate my day to reading through the code, so naturally I ended up in Affinity with a little character for a currently slightly boring status box. Which I didn't even use. I did update the landing page phone wiht the current dashboard look though. Enough with the procrastination.
+Planned to dedicate my day to reading through the code, so naturally I ended up in Affinity with a little character for a currently slightly boring status box. Which I didn't even use. I did update the landing page phone wiht the current dashboard look though. And added a figure to profile. Enough with the procrastination. This refactoring business takes wayyy longer than intended. Went through UI, utils, general types and part of the DAL today. Will hopefully get through my features tomorrow.

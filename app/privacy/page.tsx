@@ -11,9 +11,9 @@ export default function PrivacyPage() {
       <p>Last updated: 2026-12-09</p>
       <p>
         Knytkalas.net is a student project built as part of a higher vocational
-        education (in Swedish `&ldquo;`Yrkeshögskola, YH`&ldquo;`) examination
+        education (in Swedish &ldquo;Yrkeshögskola, YH&rdquo;) examination
         project. This policy explains what personal data is collected when you
-        use it, and how it`&apos;`s handled.
+        use it, and how it&apos;s handled.
       </p>
       <ol className="flex list-decimal flex-col gap-3">
         <li>
@@ -35,7 +35,7 @@ export default function PrivacyPage() {
             </li>
             <li>
               Guest and invite data — If you invite someone, we store the
-              guest`&apos;`s name, their RSVP status, and how many guests they
+              guest&apos;s name, their RSVP status, and how many guests they
               are bringing.
             </li>
             <li>
@@ -93,20 +93,20 @@ export default function PrivacyPage() {
             </li>
             <li>
               Delete your account, which removes your personal data from our
-              systems (subject to what`&apos;`s needed to keep other
-              users`&apos;` events consistent, e.g. an event you attended may
+              systems (subject to what&apos;s needed to keep other
+              users&apos; events consistent, e.g. an event you attended may
               keep a record that a guest attended without your full profile).
             </li>
           </ul>
         </li>
         <li>
-          <h2 className="text-h2">Children</h2> This Service isn`&apos;`t
-          directed at children and isn`&apos;`t intended for users under 13 (or
-          the minimum age required by Google`&apos;`s own terms).
+          <h2 className="text-h2">Children</h2> This Service isn&apos;t
+          directed at children and isn&apos;t intended for users under 13 (or
+          the minimum age required by Google&apos;s own terms).
         </li>
         <li>
           <h2 className="text-h2">Changes</h2> We may update this policy as
-          Knytkalas.net changes. We will update the `&quot;`last updated`&quot;`
+          Knytkalas.net changes. We will update the &quot;last updated&quot;
           date above when we do.
         </li>
       </ol>
