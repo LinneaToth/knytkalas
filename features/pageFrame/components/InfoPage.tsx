@@ -19,7 +19,7 @@ export default async function InfoPage({ title, children }: Props) {
         <header className="py-10">
           <h1 className="text-h1">{title}</h1>
         </header>
-        <ContentBox glass={true} styling="gap-5">
+        <ContentBox className="gap-5">
           {children}
         </ContentBox>
       </main>

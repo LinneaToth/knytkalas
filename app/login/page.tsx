@@ -17,8 +17,8 @@ export default function LoginPage() {
   return (
     <>
       <NavBar mode="notSignedIn" />
-      <main className="bg-opacity-30 flex h-screen w-full flex-col items-center justify-center bg-[url('/graphics/bg.svg')] bg-cover p-10 backdrop-blur-lg">
-        <ContentBox styling="gap-5 text-center" glass={true}>
+      <main className="flex h-screen w-full flex-col items-center justify-center bg-[url('/graphics/bg.svg')] bg-cover p-10 backdrop-blur-lg">
+        <ContentBox className="gap-5 text-center">
           <h1 className="text-h1-box">
             Welcome back to Knytkalas!
           </h1>

@@ -17,7 +17,7 @@ export default async function NotFound() {
         </header>
 
         <section className="h-full w-full scrollbar-none overflow-y-scroll px-5 md:px-10">
-          <ContentBox glass={true} styling="h-full">
+          <ContentBox className="h-full">
             <div className="flex h-full flex-col items-center justify-center gap-5">
               <Image
                 src="/graphics/404.png"

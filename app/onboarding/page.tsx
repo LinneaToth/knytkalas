@@ -27,10 +27,9 @@ export default async function OnboardingPage({
   return (
     <>
       <NavBar mode="onboarding" />
-      <main className="bg-opacity-30 flex h-screen w-full flex-col items-center justify-center bg-[url('/graphics/bg.svg')] bg-cover p-10 backdrop-blur-lg">
+      <main className="flex h-screen w-full flex-col items-center justify-center bg-[url('/graphics/bg.svg')] bg-cover p-10 backdrop-blur-lg">
         <ContentBox
-          styling="gap-5 text-center bg-opacity-30 backdrop-blur-lg p-10"
-          glass={true}
+          className="gap-5 text-center"
         >
           <h1 className="text-h1-box">
             Join the party!

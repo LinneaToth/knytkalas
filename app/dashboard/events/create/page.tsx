@@ -8,7 +8,7 @@ export default async function CreateEventPage() {
         <h1 className="text-h1">Create Event </h1>
       </header>
       <div className="px-5 md:px-10">
-        <ContentBox styling="col-span-3 mb-auto" glass={true}>
+        <ContentBox className="col-span-3 mb-auto">
           <CreateEvent />
         </ContentBox>
       </div>

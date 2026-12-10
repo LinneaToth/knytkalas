@@ -16,7 +16,7 @@ export default async function ProfilePage() {
         <h1 className="text-h1">Knytkalas Profile</h1>
       </header>
       <div className="px-5 md:px-10">
-        <ContentBox styling="gap-5 mb-10" glass={true}>
+        <ContentBox className="gap-5 mb-10">
           <p className="flex items-center gap-3">
             <User size={18} />
             {currentUser.name}

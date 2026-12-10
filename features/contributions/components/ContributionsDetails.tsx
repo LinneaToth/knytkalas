@@ -28,7 +28,7 @@ export default function ContributionsDetails({
   const listRef = useRef<HTMLDivElement>(null);
 
   return (
-    <ContentBox styling="gap-8" glass={true}>
+    <ContentBox className="gap-8">
       <header className="flex items-center justify-between" ref={listRef}>
         <h2 className="text-h2 uppercase">On the table</h2>
         <button

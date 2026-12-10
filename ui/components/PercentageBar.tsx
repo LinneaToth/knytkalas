@@ -1,3 +1,5 @@
+//bar that renders proportional pieces from data array
+
 type Props = {
   data: { label: string; amount: number; color: string }[];
 };
@@ -14,9 +16,9 @@ export default function PercentageBar({ data }: Props) {
             className="h-4"
             style={{
               width: `${percentage}%`,
-              backgroundColor: `${item.color}`,
+              backgroundColor: item.color,
             }}
-          ></div>
+          />
         );
       })}
     </div>

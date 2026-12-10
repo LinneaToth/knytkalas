@@ -1,12 +1,12 @@
+import { CalendarDays, Clock10, MapPin } from "lucide-react";
 import { getInviteByToken } from "@/data/dal/invite/getInviteByToken";
-import { getCurrentUserId } from "@/features/auth/services/getCurrentUserId";
 import { getUser } from "@/data/dal/user/getUser";
+import { getCurrentUserId } from "@/features/auth/services/getCurrentUserId";
+import { GoogleLogInButton } from "@/features/auth/components/GoogleLogInButton";
 import JoinEventButton from "@/features/invites/components/JoinEventButton";
 import NavBar from "@/features/pageFrame/components/NavBar";
 import ContentBox from "@/ui/components/ContentBox";
 import Button from "@/ui/components/Button";
-import { GoogleLogInButton } from "@/features/auth/components/GoogleLogInButton";
-import { CalendarDays, Clock10, MapPin } from "lucide-react";
 
 export default async function Page({
   params,
@@ -20,11 +20,8 @@ export default async function Page({
     return (
       <>
         <NavBar mode="onboarding" />
-        <main className="bg-opacity-30 flex h-screen w-full flex-col items-center justify-center bg-[url('/graphics/bg.svg')] bg-cover p-10 backdrop-blur-lg">
-          <ContentBox
-            styling="gap-5 text-center bg-opacity-30 backdrop-blur-lg p-10"
-            glass={true}
-          >
+        <main className="flex h-screen w-full flex-col items-center justify-center bg-[url('/graphics/bg.svg')] bg-cover p-10 backdrop-blur-lg">
+          <ContentBox className="gap-5 text-center">
             <h1 className="text-h1-box">Invite not found</h1>
           </ContentBox>
         </main>
@@ -38,11 +35,8 @@ export default async function Page({
     return (
       <>
         <NavBar mode="onboarding" />
-        <main className="bg-opacity-30 flex h-screen w-full flex-col items-center justify-center bg-[url('/graphics/bg.svg')] bg-cover p-10 backdrop-blur-lg">
-          <ContentBox
-            styling="gap-5 text-center bg-opacity-30 backdrop-blur-lg p-10"
-            glass={true}
-          >
+        <main className="flex h-screen w-full flex-col items-center justify-center bg-[url('/graphics/bg.svg')] bg-cover p-10 backdrop-blur-lg">
+          <ContentBox className="gap-5 text-center">
             <h1 className="text-h1-box">Event not found</h1>
           </ContentBox>
         </main>
@@ -57,11 +51,8 @@ export default async function Page({
     return (
       <>
         <NavBar mode={currentUser ? "signedin" : "onboarding"} />
-        <main className="bg-opacity-30 flex h-screen w-full flex-col items-center justify-center bg-[url('/graphics/bg.svg')] bg-cover p-10 backdrop-blur-lg">
-          <ContentBox
-            styling="gap-5 text-center bg-opacity-30 backdrop-blur-lg p-10"
-            glass={true}
-          >
+        <main className="flex h-screen w-full flex-col items-center justify-center bg-[url('/graphics/bg.svg')] bg-cover p-10 backdrop-blur-lg">
+          <ContentBox className="gap-5 text-center">
             <h1 className="text-h1-box">
               {isHost
                 ? `This invite was claimed by ${invite.guestName}!`
@@ -83,11 +74,8 @@ export default async function Page({
   return (
     <>
       <NavBar mode={currentUser ? "signedin" : "onboarding"} />
-      <main className="bg-opacity-30 flex h-screen w-screen flex-col items-center justify-center bg-[url('/graphics/bg.svg')] bg-cover p-10 backdrop-blur-lg">
-        <ContentBox
-          styling="gap-5 text-left bg-opacity-30 backdrop-blur-lg p-10"
-          glass={true}
-        >
+      <main className="flex h-screen w-screen flex-col items-center justify-center bg-[url('/graphics/bg.svg')] bg-cover p-10 backdrop-blur-lg">
+        <ContentBox className="gap-5 text-left">
           <h1 className="text-h1-box">
             {isHost
               ? `This invite is for ${invite.guestName}`

@@ -61,7 +61,7 @@ export default function EventDetails({ event, date, time, role }: Props) {
 
   if (isEditing) {
     return (
-      <ContentBox styling="flex flex-col gap-3 md:col-span-2" glass={true}>
+      <ContentBox className="gap-3 md:col-span-2">
         <EventForm
           handleFormAction={saveAction}
           mode="edit"
@@ -83,7 +83,7 @@ export default function EventDetails({ event, date, time, role }: Props) {
   }
 
   return (
-    <ContentBox styling="flex flex-col gap-5 md:col-span-2" glass={true}>
+    <ContentBox className="gap-5 md:col-span-2">
       <h2 className="text-h2 uppercase">
         {eventHasBeen && !event.deletedAt && `We hope you had a good time!`}
         {event.deletedAt && "Cancelled event"}

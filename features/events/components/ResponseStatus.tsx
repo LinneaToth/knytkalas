@@ -18,35 +18,35 @@ export default function ResponseStatus({
 
   if (isHost && eventStatus === "CANCELLED")
     return (
-      <Pill tone="neutral" variant="filled" icon={<Crown size={12} />}>
+      <Pill tone="neutral" filled icon={<Crown size={12} />}>
         Cancelled
       </Pill>
     );
 
   if (isHost)
     return (
-      <Pill tone="info" variant="filled" icon={<Crown size={12} />}>
+      <Pill tone="info" filled icon={<Crown size={12} />}>
         You host
       </Pill>
     );
 
   if (eventStatus === "CANCELLED")
     return (
-      <Pill tone="neutral" variant="filled" icon={<CircleX size={12} />}>
+      <Pill tone="neutral" filled icon={<CircleX size={12} />}>
         Cancelled
       </Pill>
     );
 
   if (status === "GOING")
     return (
-      <Pill tone="success" variant="soft" icon={<Check size={12} />}>
+      <Pill tone="success" icon={<Check size={12} />}>
         {self ? "You're going" : "Going"}
       </Pill>
     );
 
   if (status === "DECLINED")
     return (
-      <Pill tone="error" variant="soft" icon={<X size={12} />}>
+      <Pill tone="error" icon={<X size={12} />}>
         {self ? "Can't make it" : "Declined"}
       </Pill>
     );
@@ -54,7 +54,7 @@ export default function ResponseStatus({
   return (
     <Pill
       tone={self ? "accent" : "neutral"}
-      variant={self ? "filled" : "soft"}
+      filled={self}
       icon={<Hourglass size={12} />}
     >
       {self ? "Needs your answer" : "Pending"}

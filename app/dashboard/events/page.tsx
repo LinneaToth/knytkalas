@@ -17,7 +17,7 @@ export default async function Page() {
       <section className="h-full w-full scrollbar-none overflow-y-scroll px-5 md:px-10">
         {usersEvents.length > 0 && <EventList events={usersEvents} />}
         {usersEvents.length === 0 && (
-          <ContentBox glass={true} styling="h-full">
+          <ContentBox className="h-full">
             <div className="flex h-full flex-col items-center justify-center gap-5">
               {" "}
               <Image

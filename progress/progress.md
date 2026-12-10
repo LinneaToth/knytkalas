@@ -754,3 +754,7 @@ Oh, and I accidentally spent my evening redoing the contributions list. The card
 Fixed some linting errors. Updated metadata. Looked at the onboarding in phone and decided to split it in two steps, to make it less overwhelming.
 
 Styled and grouped the guest list in a similar fashion to what I did yesterday with the contributions.
+
+# [2026-12-10]
+
+Planned to dedicate my day to reading through the code, so naturally I ended up in Affinity with a little character for a currently slightly boring status box. Which I didn't even use. I did update the landing page phone wiht the current dashboard look though. Enough with the procrastination.

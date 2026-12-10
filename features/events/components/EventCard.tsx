@@ -27,9 +27,7 @@ export default function EventCard({ event, dateString, timeString }: Props) {
 
   return (
     <ContentBox
-      styling="md:flex-row cursor-pointer transition duration-150 hover:bg-white/90 ease-in-out "
-      elevation="resting"
-      glass={true}
+      className="md:flex-row cursor-pointer hover:bg-white/90"
       loading={pending}
     >
       {" "}

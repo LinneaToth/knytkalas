@@ -8,7 +8,7 @@ type Props = {
 };
 
 export default function ResponseDetails({ role, event }: Props) {
-  if (!event) return <ContentBox styling="gap-3">Data missing</ContentBox>;
+  if (!event) return <ContentBox className="gap-3">Data missing</ContentBox>;
   const eventHasBeen = event.date < new Date();
 
   const statusMessage = (() => {
@@ -29,7 +29,7 @@ export default function ResponseDetails({ role, event }: Props) {
   })();
 
   return (
-    <ContentBox styling="gap-3" glass={true}>
+    <ContentBox className="gap-3">
       <h2 className="text-h2 uppercase">Status</h2>
       <p>
         {role === "host"
