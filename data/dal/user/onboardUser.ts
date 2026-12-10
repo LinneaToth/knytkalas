@@ -4,7 +4,7 @@ import prisma from "@/prisma/utils/prismaUtils";
 import { getUser } from "./getUser";
 import { getSessionUserId } from "@/data/auth/getSessionUserId";
 
-import type { NewUser } from "@/types/entityTypes";
+import type { NewUser } from "@/features/onboarding/types/onboardingTypes";
 
 export const onboardUser = async (user: NewUser) => {
   const id = await getSessionUserId();

@@ -1,4 +1,4 @@
-import { getContributionsByEvent } from "../services/getContributionsByEvent";
+import type { getContributionsByEvent } from "../services/getContributionsByEvent";
 import { sortContributions } from "./sortContributions";
 
 export const groupContributions = (

@@ -1,4 +1,4 @@
-import { IssueType } from "@/generated/prisma";
+import type { IssueType } from "@/generated/prisma";
 import { isIssueType } from "@/utils/isIssueType";
 
 export const userIssuesFormatter = (issues: IssueType[]) => {

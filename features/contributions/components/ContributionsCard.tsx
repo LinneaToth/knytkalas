@@ -2,12 +2,12 @@
 
 import { useState, useTransition, useActionState } from "react";
 import { Pencil } from "lucide-react";
-import { IssueType } from "@/generated/prisma";
+import type { IssueType } from "@/generated/prisma";
 import ContributionForm from "./ContributionForm";
 import { updateContribution } from "../services/updateContribution";
 import type { ContributionFormFields } from "../utils/contributionFormFields";
 import IssuePills from "./IssuePills";
-import { getContributionsByEvent } from "../services/getContributionsByEvent";
+import type { getContributionsByEvent } from "../services/getContributionsByEvent";
 import { deleteContribution } from "../services/deleteContribution";
 
 type Props = {

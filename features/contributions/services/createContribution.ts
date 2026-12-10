@@ -1,6 +1,6 @@
 "use server";
 import { createContribution as createContributionDAL } from "@/data/dal/contribution/createContribution";
-import { CategoryType, Contribution, IssueType } from "@/generated/prisma";
+import type { CategoryType, Contribution, IssueType } from "@/generated/prisma";
 import { getCurrentUser } from "@/features/auth/services/getCurrentUser";
 import { getInvite } from "@/data/dal/invite/getInvite";
 import { contributionsIssuesFormatter } from "../utils/contributionsIssuesFormatter";

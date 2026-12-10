@@ -2,7 +2,7 @@
 
 import { useState, useTransition, useActionState } from "react";
 import { toggleCancelEvent } from "../services/toggleCancelEvent";
-import { getEventDetails } from "../services/getEventDetails";
+import type { getEventDetails } from "../services/getEventDetails";
 import { Pencil, CalendarDays, MapPin, Clock10 } from "lucide-react";
 import Button from "@/ui/components/Button";
 import ContentBox from "@/ui/components/ContentBox";

@@ -1,5 +1,5 @@
 import ContentBox from "@/ui/components/ContentBox";
-import { getEventDetails } from "@/features/events/services/getEventDetails";
+import type { getEventDetails } from "@/features/events/services/getEventDetails";
 import RespondToEventButtons from "./RespondToEventButtons";
 
 type Props = {

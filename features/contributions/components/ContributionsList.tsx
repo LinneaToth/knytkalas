@@ -1,7 +1,7 @@
 "use client";
 
-import { IssueType } from "@/generated/prisma";
-import { getContributionsByEvent } from "../services/getContributionsByEvent";
+import type { IssueType } from "@/generated/prisma";
+import type { getContributionsByEvent } from "../services/getContributionsByEvent";
 import { useState } from "react";
 import Button from "@/ui/components/Button";
 import ContributionsCard from "./ContributionsCard";

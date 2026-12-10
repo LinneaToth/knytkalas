@@ -4,7 +4,7 @@ import { useState } from "react";
 import ContentBox from "@/ui/components/ContentBox";
 import PercentageBar from "@/ui/components/PercentageBar";
 import GuestList from "./GuestList";
-import { getEventDetails } from "@/features/events/services/getEventDetails";
+import type { getEventDetails } from "@/features/events/services/getEventDetails";
 import CreateInvite from "@/features/invites/components/CreateInvite";
 import { ChevronUp, ChevronDown } from "lucide-react";
 

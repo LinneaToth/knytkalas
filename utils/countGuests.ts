@@ -1,6 +1,6 @@
 //Returns the number of guests who has a certain response status
 
-import { RsvpStatus } from "@/generated/prisma";
+import type { RsvpStatus } from "@/generated/prisma";
 
 type EventWithInvites = {
   invites: { status: RsvpStatus; totalGuests: number }[];

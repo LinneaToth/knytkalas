@@ -1,6 +1,6 @@
 "use server";
 
-import { NewUser } from "@/types/entityTypes";
+import type { NewUser } from "@/features/onboarding/types/onboardingTypes";
 import { onboardUser } from "@/data/dal/user/onboardUser";
 import { userIssuesFormatter } from "../utils/userIssuesFormatter";
 

@@ -4,15 +4,12 @@ import { useState, useRef } from "react";
 import ContentBox from "@/ui/components/ContentBox";
 import ContributionsList from "./ContributionsList";
 import CreateContribution from "./CreateContribution";
-import { IssueType } from "@/generated/prisma";
+import type { IssueType } from "@/generated/prisma";
+import type { getContributionsByEvent } from "../services/getContributionsByEvent";
 import { ChevronUp, ChevronDown } from "lucide-react";
 
 type Props = {
-  contributions: Awaited<
-    ReturnType<
-      typeof import("../services/getContributionsByEvent").getContributionsByEvent
-    >
-  >;
+  contributions: Awaited<ReturnType<typeof getContributionsByEvent>>;
   inviteId: number;
   avoids?: IssueType[];
   eventHasBeen: boolean;

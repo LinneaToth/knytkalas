@@ -1,7 +1,7 @@
 import Link from "next/link";
 import EventCard from "./EventCard";
 import { orderByDate } from "../utils/orderByDate";
-import { getUsersEvents } from "../services/getUsersEvents";
+import type { getUsersEvents } from "../services/getUsersEvents";
 
 type Props = {
   events: Awaited<ReturnType<typeof getUsersEvents>>;

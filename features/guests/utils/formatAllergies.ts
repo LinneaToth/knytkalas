@@ -1,4 +1,4 @@
-import { IssueType } from "@/generated/prisma";
+import type { IssueType } from "@/generated/prisma";
 
 const ANIMAL_ISSUES: IssueType[] = [
   "MEAT",

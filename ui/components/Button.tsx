@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ReactNode, ButtonHTMLAttributes } from "react";
+import type { ReactNode, ButtonHTMLAttributes } from "react";
 import { LoaderCircle } from "lucide-react";
 
 interface Props extends ButtonHTMLAttributes<HTMLButtonElement> {

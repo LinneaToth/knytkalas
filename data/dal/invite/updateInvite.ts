@@ -1,7 +1,7 @@
 import "server-only";
 
 import prisma from "@/prisma/utils/prismaUtils";
-import { Prisma } from "@/generated/prisma";
+import type { Prisma } from "@/generated/prisma";
 
 type InviteUpdateData = Prisma.InviteUpdateInput;
 
