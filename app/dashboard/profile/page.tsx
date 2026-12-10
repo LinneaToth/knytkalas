@@ -2,7 +2,7 @@ import Image from "next/image";
 import { getCurrentUser } from "@/features/auth/services/getCurrentUser";
 import ContentBox from "@/ui/components/ContentBox";
 import { redirect } from "next/navigation";
-import { User, Utensils } from "lucide-react";
+import { User } from "lucide-react";
 import IssuePills from "@/features/contributions/components/IssuePills";
 
 import DeleteAccountButton from "@/features/account/components/DeleteAccountButton";
@@ -18,7 +18,7 @@ export default async function ProfilePage() {
       </header>
       <div className="px-5 md:px-10">
         <ContentBox className="mb-10 items-center gap-5 sm:flex-row">
-          <div className="bg-primary mt-3 flex size-[110px] shrink-0 items-end justify-center rounded-full">
+          <div className="bg-primary mt-3 flex size-[110px] shrink-0 items-end justify-center rounded-full shadow-inner">
             <Image
               src="/graphics/icon_1.png"
               alt="decorative clay figure"
