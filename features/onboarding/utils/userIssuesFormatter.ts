@@ -20,10 +20,5 @@ export const userIssuesFormatter = (issues: IssueType[]) => {
     formattedIssues = [...new Set(formattedIssues)];
   }
 
-  if (formattedIssues.includes("LACTOSE")) {
-    formattedIssues = [...formattedIssues, "DAIRY"];
-    formattedIssues = [...new Set(formattedIssues)];
-  }
-
   return formattedIssues;
 };

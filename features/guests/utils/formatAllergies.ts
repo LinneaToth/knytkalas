@@ -11,7 +11,11 @@ const ANIMAL_ISSUES: IssueType[] = [
 
 export const formatAllergies = (allergies: IssueType[]): string[] => {
   const isVegan = ANIMAL_ISSUES.every((issue) => allergies.includes(issue));
-  if (!isVegan) return allergies;
+  if (!isVegan) {
+    if (allergies.includes("DAIRY"))
+      return allergies.filter((allergy) => allergy !== "LACTOSE");
+    return allergies;
+  }
 
   //Keep the non-animal allergies (gluten, nuts) next to the vegan pill
   const otherAllergies = allergies.filter(
