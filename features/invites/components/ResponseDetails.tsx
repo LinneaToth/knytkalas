@@ -23,7 +23,7 @@ export default function ResponseDetails({ role, event }: Props) {
           : "your response is pending";
       case "DECLINED":
         return eventHasBeen
-          ? "you didn't go."
+          ? "you didn't go"
           : "you aren't going to this event";
     }
   })();

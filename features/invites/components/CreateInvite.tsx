@@ -7,9 +7,8 @@ import Button from "@/ui/components/Button";
 type CreateState = { error: string } | undefined;
 
 export default function CreateInvite({ eventId }: { eventId: number }) {
+  //Success message disappears after 4 s
   const [success, setSuccess] = useState(false);
-
-  //The form is always shown, so the success message only needs to disappear after a while
   useEffect(() => {
     if (success) {
       const timer = setTimeout(() => setSuccess(false), 4000);
@@ -19,7 +18,7 @@ export default function CreateInvite({ eventId }: { eventId: number }) {
 
   //Expected errors are returned and shown in the form. Thrown errors reach the nearest error boundary. No router.refresh() needed, createInvite calls revalidatePath
   const handleCreate = async (prevState: CreateState, formData: FormData) => {
-    setSuccess(false); //Hide an old message while a new invite is being created
+    setSuccess(false);
     const result = await createInvite(formData);
     if (result?.error) return result;
     setSuccess(true);
@@ -33,14 +32,11 @@ export default function CreateInvite({ eventId }: { eventId: number }) {
   return (
     <Form
       action={createAction}
-      className={
-        "text-foreground mt-5 flex w-full flex-col items-start justify-start gap-5"
-      }
+      className="text-foreground mt-5 flex w-full flex-col items-start justify-start gap-5"
     >
       <h3 className="uppercase">Invite guest</h3>
       <label htmlFor="guestName">Name</label>
       <input type="hidden" name="eventId" value={eventId} />
-      {/* Stacked on small screens; from md the input and button share one row */}
       <div className="flex w-full flex-col gap-3 md:flex-row md:items-center">
         <input
           type="text"
@@ -49,6 +45,7 @@ export default function CreateInvite({ eventId }: { eventId: number }) {
           placeholder="Joe Jonsson"
           required
           className="input-field md:min-w-0 md:flex-1"
+          minLength={2}
         />
         <Button
           type="submit"
@@ -62,11 +59,11 @@ export default function CreateInvite({ eventId }: { eventId: number }) {
         </Button>
       </div>
       {state?.error && <p className="text-error">{state.error}</p>}
-      {/* role="status" makes screen readers announce the message when it appears */}
+      {/* role="status" means the content gets caught and is read aloud by screen readers */}
       {success && (
         <p role="status">
           Invite created! Copy the invite link in the guest list and send it to
-          your guest.
+          your guest
         </p>
       )}
     </Form>

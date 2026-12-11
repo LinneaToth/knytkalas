@@ -11,17 +11,16 @@ type Props = {
 };
 
 export default function RespondToEventButtons({
-  status = "PENDING",
+  status,
   id,
-  totalGuests = 1,
+  totalGuests,
 }: Props) {
-  //Hooks must be called before the early return below
   const [pending, startTransition] = useTransition();
   const [error, setError] = useState<string | null>(null);
 
   if (!id) return <></>;
 
-  //One shared transition for all buttons: they are all disabled while any response is being saved, which also stops fast double clicks on add/remove guest
+  //Shared transition for all buttons: They are all disabled while any response is being saved. Also stops fast double clicks on add/remove guest
   const respond = (newStatus: "GOING" | "DECLINED", guestChange: number) => {
     startTransition(async () => {
       setError(null);
@@ -32,17 +31,15 @@ export default function RespondToEventButtons({
 
   return (
     <>
-      {" "}
       {status === "GOING" && (
         <>
           <h3 className="mt-5">
             {totalGuests === 1
               ? "No extra people on your invite"
-              : `You are bringing ${totalGuests - 1} extra${totalGuests > 2 ? "s" : ""} `}{" "}
-            {" (kids or anyone else not up for handling their own invite)"}
+              : `You are bringing ${totalGuests - 1} extra${totalGuests > 2 ? "s" : ""}`}{" "}
+            (kids or anyone else not up for handling their own invite)
           </h3>
           <section className="xs:flex-row flex flex-col items-stretch justify-center gap-3 lg:flex-col 2xl:flex-row">
-            {" "}
             {totalGuests > 1 && (
               <Button
                 size="sm"

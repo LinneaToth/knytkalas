@@ -6,7 +6,7 @@ import { revalidatePath } from "next/cache";
 
 export const rsvp = async (
   id: number,
-  newStatus?: "PENDING" | "GOING" | "DECLINED",
+  newStatus?: "GOING" | "DECLINED" | "PENDING",
   guestChange?: number,
 ) => {
   const invite = await getInvite(id);
