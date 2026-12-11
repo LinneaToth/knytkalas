@@ -2,8 +2,7 @@ import type { IssueType } from "@/generated/prisma";
 import { isIssueType } from "@/utils/isIssueType";
 
 export const userIssuesFormatter = (issues: IssueType[]) => {
-  let formattedIssues: IssueType[];
-  formattedIssues = issues.filter(isIssueType);
+  let formattedIssues = issues.filter(isIssueType);
 
   const isVegan = formattedIssues.includes("ANIMALBASED");
 

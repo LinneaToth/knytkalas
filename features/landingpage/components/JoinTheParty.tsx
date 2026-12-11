@@ -8,10 +8,10 @@ export default function JoinTheParty() {
       <FeatureHeadline className="-mt-22 mb-5">Join the party</FeatureHeadline>
       <p className="max-w-3xl">
         One tap with your Google account and you are in!
-      </p>{" "}
+      </p>
       <Button variant="primary" size="lg" href="/onboarding" hoverMove={true}>
         <PartyPopper /> sign up
-      </Button>{" "}
+      </Button>
       <p className="max-w-3xl">
         It really is <span className="italic">that</span> easy! Welcome to
         Knytkalas!

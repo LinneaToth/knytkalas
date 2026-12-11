@@ -42,7 +42,7 @@ export default function About() {
             Who is bringing kids, has Susan answered, is the dessert table
             covered? One screen answers all of it.
           </p>
-        </AboutCard>{" "}
+        </AboutCard>
         <AboutCard>
           <figure className="bg-card-background -mt-20 rounded-full p-5 shadow transition-transform duration-300 hover:rotate-6">
             <Image

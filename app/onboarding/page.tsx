@@ -12,11 +12,8 @@ export default async function OnboardingPage({
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>; //type from https://nextjs.org/docs/app/api-reference/file-conventions/page#searchparams-optional
 }) {
   const params = await searchParams;
-  const targetParam = "" + params["target-url"];
-  const slashFreeTarget = targetParam?.startsWith("/")
-    ? targetParam.slice(1)
-    : targetParam;
-  const target = "/" + slashFreeTarget;
+  const targetParam = params["target-url"];
+  const target = typeof targetParam === "string" ? targetParam : "/dashboard";
   const callbackUrl = isPathSafe(target) ? target : "/dashboard";
   const user = await getCurrentUser();
 
@@ -28,12 +25,8 @@ export default async function OnboardingPage({
     <>
       <NavBar mode="onboarding" />
       <main className="flex h-screen w-full flex-col items-center justify-center bg-[url('/graphics/bg.svg')] bg-cover p-10 backdrop-blur-lg">
-        <ContentBox
-          className="gap-5 text-center"
-        >
-          <h1 className="text-h1-box">
-            Join the party!
-          </h1>
+        <ContentBox className="gap-5 text-center">
+          <h1 className="text-h1-box">Join the party!</h1>
 
           {user && (
             <>

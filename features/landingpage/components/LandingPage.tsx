@@ -1,24 +1,17 @@
 import Image from "next/image";
-
 import Hero from "./Hero";
 import About from "./About";
 import Footer from "@/features/pageFrame/components/Footer";
 import NavBar from "@/features/pageFrame/components/NavBar";
-import { getSessionUserId } from "@/data/auth/getSessionUserId";
-import { getUser } from "@/data/dal/user/getUser";
 import JoinTheParty from "./JoinTheParty";
 
-export default async function LandingPage() {
-  const id = await getSessionUserId();
-  const currentUser = id ? await getUser(id) : null;
-
+export default function LandingPage() {
   return (
     <>
-      <NavBar mode={currentUser ? "signedin" : "notSignedIn"} />
+      <NavBar mode="notSignedIn" />
       <main className="bg-background flex flex-1 flex-col justify-center gap-10 py-16">
-        {" "}
         <Hero />
-        <About />{" "}
+        <About />
         <figure className="flex w-full justify-center">
           <Image
             width="800"
@@ -26,7 +19,7 @@ export default async function LandingPage() {
             src="/graphics/party-people.png"
             alt="Join the party"
             className="w-full max-w-md"
-          />{" "}
+          />
         </figure>
         <JoinTheParty />
       </main>
