@@ -8,7 +8,7 @@ type Props = {
   children: React.ReactNode;
 };
 
-// Shared frame for the static info pages (/privacy, /terms, /about)
+//shared frame for the static info pages (/privacy & /terms)
 export default async function InfoPage({ title, children }: Props) {
   const userId = await getCurrentUserId();
 
@@ -19,9 +19,7 @@ export default async function InfoPage({ title, children }: Props) {
         <header className="py-10">
           <h1 className="text-h1">{title}</h1>
         </header>
-        <ContentBox className="gap-5">
-          {children}
-        </ContentBox>
+        <ContentBox className="gap-5">{children}</ContentBox>
       </main>
       <Footer />
     </>

@@ -8,7 +8,6 @@ const PUBLIC_ROUTES = new Set([
   "/onboarding",
   "/privacy",
   "/terms",
-  "/about",
 ]);
 
 export async function proxy(request: NextRequest) {

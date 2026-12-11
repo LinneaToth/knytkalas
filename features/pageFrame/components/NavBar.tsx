@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { usePathname } from "next/navigation";
 import Logo from "./Logo";
-import Button from "../../../ui/components/Button";
+import Button from "@/ui/components/Button";
 import { SignOutButton } from "@/features/auth/components/SignOutButton";
 import { Menu, X } from "lucide-react";
 
@@ -11,7 +11,7 @@ type Props = {
   mode: "signedin" | "notSignedIn" | "onboarding";
 };
 
-export default function NavBar({ mode = "notSignedIn" }: Props) {
+export default function NavBar({ mode }: Props) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const pathname = usePathname();
 
@@ -40,7 +40,6 @@ export default function NavBar({ mode = "notSignedIn" }: Props) {
       className={`${
         mode === "signedin" ? "bg-background/85" : "bg-background"
       } fixed top-0 left-0 z-50 flex h-16 w-full items-center justify-between px-5 shadow-md transition-all duration-500 ease-in-out sm:px-8`}
-      id="top"
     >
       <Logo />
 

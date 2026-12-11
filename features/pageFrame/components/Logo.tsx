@@ -1,25 +1,18 @@
 "use client";
-import { useRouter } from "next/navigation";
+import Link from "next/link";
 import Image from "next/image";
 import logo from "@/public/graphics/logo.svg";
-import logoOutline from "@/public/graphics/logo_outline.svg";
 
-export default function Logo({ outline = false }: { outline?: boolean }) {
-  const router = useRouter();
-
-  const goTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-    router.push("/");
-  };
-
+export default function Logo() {
   return (
-    <div
+    <Link
+      href="/"
+      onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
       className="font-bagel flex cursor-pointer items-center gap-3 text-3xl tracking-wide"
-      onClick={goTop}
     >
       <Image
-        src={outline ? logoOutline : logo}
-        alt="Site Logo"
+        src={logo}
+        alt=""
         className="object-contain"
         width={30}
         height={30}
@@ -33,6 +26,6 @@ export default function Logo({ outline = false }: { outline?: boolean }) {
         </span>
         Knytkalas
       </span>
-    </div>
+    </Link>
   );
 }

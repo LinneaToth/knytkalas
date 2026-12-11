@@ -1,4 +1,4 @@
-"use server";
+import "server-only";
 import { getSessionUserId } from "@/data/auth/getSessionUserId";
 
 export const getCurrentUserId = async () => {
