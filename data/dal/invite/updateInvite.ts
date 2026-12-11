@@ -9,8 +9,8 @@ export const updateInvite = async (
   id: number,
   inviteData: InviteUpdateData,
 ) => {
-  return await prisma.invite.update({
+  await prisma.invite.update({
     where: { id: id },
-    data: { ...inviteData },
+    data: inviteData,
   });
 };

@@ -21,7 +21,6 @@ export const getEventDetails = async (eventId: number) => {
     id: invite.guestId,
     guestName: invite.guestName,
     status: invite.status,
-    contributions: invite.contributions,
     totalGuests: invite.totalGuests,
     allergies: invite.guest?.avoids ?? [],
   }));

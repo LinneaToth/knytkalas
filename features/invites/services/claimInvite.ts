@@ -24,5 +24,5 @@ export const claimInvite = async (token: string) => {
     guestName: guest.name,
   });
 
-  if (invite.event) revalidatePath(`/dashboard/events/${invite.event.id}`);
+  revalidatePath(`/dashboard/events/${invite.event.id}`);
 };

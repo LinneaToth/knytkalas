@@ -9,9 +9,7 @@ export const getInvitesByEvent = async (eventId: number) => {
     },
     select: {
       id: true,
-      createdAt: true,
       status: true,
-      invById: true,
       guestId: true,
       guest: {
         select: {
@@ -19,18 +17,8 @@ export const getInvitesByEvent = async (eventId: number) => {
         },
       },
       contributions: true,
-      eventId: true,
       guestName: true,
       totalGuests: true,
-      event: {
-        select: {
-          occasion: true,
-          date: true,
-          description: true,
-          responseDeadline: true,
-          deletedAt: true,
-        },
-      },
     },
   });
 };

@@ -8,8 +8,6 @@ export const getInviteByToken = async (token: string) => {
     },
     select: {
       id: true,
-      createdAt: true,
-      status: true,
       invById: true,
       guestId: true,
       guestName: true,
@@ -20,12 +18,10 @@ export const getInviteByToken = async (token: string) => {
           occasion: true,
           date: true,
           description: true,
-          responseDeadline: true,
           deletedAt: true,
           location: true,
           host: {
             select: {
-              id: true,
               name: true,
             },
           },

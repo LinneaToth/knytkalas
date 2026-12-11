@@ -1,4 +1,5 @@
 import "server-only";
+
 import prisma from "@/prisma/utils/prismaUtils";
 
 export const getInviteToken = async (invId: number) => {

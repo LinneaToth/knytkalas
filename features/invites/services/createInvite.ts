@@ -19,6 +19,8 @@ export const createInvite = async (formData: FormData) => {
       "User is not authorized to create an invite for this event",
     );
   }
+  if (event.deletedAt)
+    throw new Error("Invites cannot be created for cancelled events");
 
   await createInviteDAL({
     guestName,

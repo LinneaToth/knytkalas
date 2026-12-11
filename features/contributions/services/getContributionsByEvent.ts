@@ -2,7 +2,7 @@ import "server-only";
 import { getInvitesByEvent } from "@/data/dal/invite/getInvitesByEvent";
 
 export const getContributionsByEvent = async (id: number) => {
-  const invites = await getInvitesByEvent(Number(id));
+  const invites = await getInvitesByEvent(id);
   const contributions: {
     contribution: Awaited<
       ReturnType<typeof getInvitesByEvent>
@@ -19,7 +19,7 @@ export const getContributionsByEvent = async (id: number) => {
         contribution: contribution,
         inviteId: invite.id,
         guestId: invite.guestId ?? "",
-        guestName: invite.guestName ?? "",
+        guestName: invite.guestName,
       });
     });
   });

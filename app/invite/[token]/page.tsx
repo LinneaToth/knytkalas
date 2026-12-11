@@ -1,6 +1,5 @@
 import { CalendarDays, Clock10, MapPin } from "lucide-react";
 import { getInviteByToken } from "@/data/dal/invite/getInviteByToken";
-import { getUser } from "@/data/dal/user/getUser";
 import { getCurrentUserId } from "@/features/auth/services/getCurrentUserId";
 import { GoogleLogInButton } from "@/features/auth/components/GoogleLogInButton";
 import JoinEventButton from "@/features/invites/components/JoinEventButton";
@@ -31,19 +30,6 @@ export default async function Page({
 
   const event = invite.event;
 
-  if (!event) {
-    return (
-      <>
-        <NavBar mode="onboarding" />
-        <main className="flex h-screen w-full flex-col items-center justify-center bg-[url('/graphics/bg.svg')] bg-cover p-10 backdrop-blur-lg">
-          <ContentBox className="gap-5 text-center">
-            <h1 className="text-h1-box">Event not found</h1>
-          </ContentBox>
-        </main>
-      </>
-    );
-  }
-
   const currentUser = await getCurrentUserId();
   const isHost = currentUser === invite.invById;
 
@@ -68,8 +54,6 @@ export default async function Page({
       </>
     );
   }
-
-  const host = await getUser(invite.invById);
 
   return (
     <>
@@ -108,9 +92,7 @@ export default async function Page({
               Share this link with them so they can RSVP to {event.occasion}.
             </p>
           )}
-          {!isHost && (
-            <p>Let {host ? host.name : "the host"} know if you can make it!</p>
-          )}
+          {!isHost && <p>Let {event.host.name} know if you can make it!</p>}
 
           {isHost && (
             <Button variant="primary" href={`/dashboard/events/${event.id}/`}>
