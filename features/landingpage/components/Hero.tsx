@@ -20,6 +20,7 @@ export default function Hero() {
           <h1 className="text-foreground-light xs:text-6xl text-5xl font-semibold">
             Plan your
             <span className="hover:text-secondary *: cursor-default transition-all duration-500 ease-in-out">
+              {" "}
               Potluck
             </span>
           </h1>
