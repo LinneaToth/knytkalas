@@ -1,5 +1,8 @@
+//Purpose of this function is to clean up the issue list a bit, if you are, for instance, vegan you probably know what that means. You don't need an explicit list with dairy, meat, shellfish etc.
+
 import type { IssueType } from "@/generated/prisma";
 
+//Hardcoded. I know. Looking forward to great fun to be had whenever dietary preferences are developed in this app.
 const ANIMAL_ISSUES: IssueType[] = [
   "MEAT",
   "DAIRY",
@@ -17,7 +20,7 @@ export const formatAllergies = (allergies: IssueType[]): string[] => {
     return allergies;
   }
 
-  //Keep the non-animal allergies (gluten, nuts) next to the vegan pill
+  //Keep other allergies (gluten, nuts) alongside vegan
   const otherAllergies = allergies.filter(
     (allergy) => allergy !== "ANIMALBASED" && !ANIMAL_ISSUES.includes(allergy),
   );

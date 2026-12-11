@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { getCurrentUser } from "@/features/auth/services/getCurrentUser";
-import { formatAllergies } from "@/features/guests/utils/formatAllergies";
+import { formatAllergies } from "@/utils/formatAllergies";
 import ContentBox from "@/ui/components/ContentBox";
 import { redirect } from "next/navigation";
 import { User } from "lucide-react";
