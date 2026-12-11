@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { getCurrentUser } from "@/features/auth/services/getCurrentUser";
+import { formatAllergies } from "@/features/guests/utils/formatAllergies";
 import ContentBox from "@/ui/components/ContentBox";
 import { redirect } from "next/navigation";
 import { User } from "lucide-react";
@@ -40,7 +41,7 @@ export default async function ProfilePage() {
             )}
             {currentUser.avoids.length > 0 && (
               <IssuePills
-                alertIssues={currentUser.avoids}
+                alertIssues={formatAllergies(currentUser.avoids)}
                 otherIssues={[]}
                 justify="start"
               />

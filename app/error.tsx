@@ -2,11 +2,7 @@
 
 "use client"; // Error boundaries must be Client Components
 
-export default function ErrorPage({
-  error,
-}: {
-  error: Error & { digest?: string };
-}) {
+export default function ErrorPage() {
   return (
     <div className="mt-10 w-full text-center">
       <h2>Something went wrong!</h2>
