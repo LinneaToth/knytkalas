@@ -33,7 +33,7 @@ export const createEvent = async (formData: FormData) => {
     event: { connect: { id: event.id } },
     invBy: { connect: { id: user.id } },
     guest: { connect: { id: user.id } },
-    guestName: user.name ?? "EVENT HOST",
+    guestName: user.name,
     status: "GOING",
   });
 

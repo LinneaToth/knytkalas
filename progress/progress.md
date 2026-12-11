@@ -758,3 +758,9 @@ Styled and grouped the guest list in a similar fashion to what I did yesterday w
 # [2026-12-10]
 
 Planned to dedicate my day to reading through the code, so naturally I ended up in Affinity with a little character for a currently slightly boring status box. Which I didn't even use. I did update the landing page phone wiht the current dashboard look though. And added a figure to profile. Enough with the procrastination. This refactoring business takes wayyy longer than intended. Went through UI, utils, general types and part of the DAL today. Will hopefully get through my features tomorrow.
+
+# [2026-12-11]
+
+The read through turned refactoring commences. Tightened the account deletion logic. Refactored the deletion into a transaction, so an account is never just partially (soft)deleted. (docs)[https://www.prisma.io/docs/orm/fundamentals/transactions]. All or nothing.
+
+A recurring theme in my DAL was that I had a lot of extra logic turning data into DTO's. Completely unnecessary; these extra rows were replaced with a prisma select.

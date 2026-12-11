@@ -47,7 +47,7 @@ export default async function ProfilePage() {
             )}
           </div>
         </ContentBox>
-        <DeleteAccountButton userId={currentUser.id} />
+        <DeleteAccountButton />
       </div>
     </>
   );

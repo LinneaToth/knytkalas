@@ -27,7 +27,7 @@ export default async function Page({
 
   const contributions = await getContributionsByEvent(event.id);
   const role = user.id === event.hostId ? "host" : "guest";
-  const userAvoids = user.onboarded ? user.avoids : [];
+  const userAvoids = user.avoids;
   const eventHasBeen = event.date < new Date();
 
   //Time right now only works in Sweden. If locale feature later is introduced; time coversion must be implemented.

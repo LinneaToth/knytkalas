@@ -132,18 +132,20 @@ export default function GuestList({ guests, role }: Props) {
 
                     <div className="col-start-2 row-start-1 flex items-center gap-3 sm:col-start-3">
                       {" "}
-                      {role === "host" && guest.id === null && (
-                        <button
-                          className="text-secondary h-8 cursor-pointer items-center justify-center rounded-xl text-center text-xs font-medium transition-all duration-20 disabled:cursor-not-allowed disabled:opacity-60"
-                          onClick={() =>
-                            handleUninvite(guest.inviteId, guest.guestName)
-                          }
-                          disabled={pending}
-                          aria-label="Remove guest"
-                        >
-                          <X size="20" />
-                        </button>
-                      )}
+                      {role === "host" &&
+                        (guest.id === null ||
+                          guest.guestName === "Deleted User") && (
+                          <button
+                            className="text-secondary h-8 cursor-pointer items-center justify-center rounded-xl text-center text-xs font-medium transition-all duration-20 disabled:cursor-not-allowed disabled:opacity-60"
+                            onClick={() =>
+                              handleUninvite(guest.inviteId, guest.guestName)
+                            }
+                            disabled={pending}
+                            aria-label="Remove guest"
+                          >
+                            <X size="20" />
+                          </button>
+                        )}
                       {role === "host" &&
                         guest.status === "PENDING" &&
                         guest.id === null && (
