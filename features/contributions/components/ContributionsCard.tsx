@@ -2,13 +2,13 @@
 
 import { useState, useTransition, useActionState } from "react";
 import { Pencil } from "lucide-react";
-import type { IssueType } from "@/generated/prisma";
-import ContributionForm from "./ContributionForm";
-import { updateContribution } from "../services/updateContribution";
-import type { ContributionFormFields } from "../utils/contributionFormFields";
-import IssuePills from "./IssuePills";
-import type { getContributionsByEvent } from "../services/getContributionsByEvent";
+import IssuePills from "@/ui/components/IssuePills";
 import { deleteContribution } from "../services/deleteContribution";
+import { updateContribution } from "../services/updateContribution";
+import ContributionForm from "./ContributionForm";
+import type { IssueType } from "@/generated/prisma";
+import type { getContributionsByEvent } from "../services/getContributionsByEvent";
+import type { ContributionFormFields } from "../utils/contributionFormFields";
 
 type Props = {
   issuesFound: IssueType[];
@@ -116,18 +116,7 @@ export default function ContributionsCard({
       {contribution.contribution.description && (
         <p className="italic">{contribution.contribution.description}</p>
       )}
-      {/* <p className="text-sm">
-        {Number(contribution.contribution.servings) > 0 &&
-          `${contribution.contribution.servings} servings -`}{" "}
-        Brought by {isUsersContribution ? "you" : contribution.guestName}
-      </p>*/}
-      <div className="flex justify-between">
-        <IssuePills
-          alertIssues={issuesFound}
-          otherIssues={otherIssues}
-          justify="start"
-        />
-      </div>
+      <IssuePills alertIssues={issuesFound} otherIssues={otherIssues} />
     </article>
   );
 }

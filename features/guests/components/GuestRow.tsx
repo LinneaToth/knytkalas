@@ -1,6 +1,6 @@
 import { Check, X } from "lucide-react";
 import type { IssueType } from "@/generated/prisma";
-import IssuePills from "@/features/contributions/components/IssuePills";
+import IssuePills from "@/ui/components/IssuePills";
 import { formatAllergies } from "@/utils/formatAllergies";
 
 export type Guest = {
@@ -84,7 +84,6 @@ export default function GuestRow({
           <IssuePills
             alertIssues={[]}
             otherIssues={formattedAllergies}
-            justify="start"
           />
         </div>
       )}

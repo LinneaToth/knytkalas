@@ -1,11 +1,11 @@
 "use client";
 
-import type { IssueType } from "@/generated/prisma";
-import type { getContributionsByEvent } from "../services/getContributionsByEvent";
 import { useState } from "react";
 import Button from "@/ui/components/Button";
-import ContributionsCard from "./ContributionsCard";
 import { groupContributions } from "../utils/groupContributions";
+import ContributionsCard from "./ContributionsCard";
+import type { IssueType } from "@/generated/prisma";
+import type { getContributionsByEvent } from "../services/getContributionsByEvent";
 
 type Props = {
   contributions: Awaited<ReturnType<typeof getContributionsByEvent>>;
@@ -22,8 +22,6 @@ export default function ContributionsList({
 }: Props) {
   const [sortBy, setSortBy] = useState<"user" | "category">("user");
 
-  if (!contributions) return <></>;
-
   const shownContributions = groupContributions(contributions, sortBy);
 
   return (
@@ -37,7 +35,7 @@ export default function ContributionsList({
             onClick={() => setSortBy("category")}
           >
             Categories
-          </Button>{" "}
+          </Button>
           <Button
             hoverMove={false}
             size="sm"
@@ -59,7 +57,10 @@ export default function ContributionsList({
               >
                 <h3 className="bg-primary/40 border-primary text-foreground border-b pt-5 pb-2 pl-5 uppercase">
                   {heading} - {items.length}
-                  <span className="lowercase"> contributions</span>
+                  <span className="lowercase">
+                    {" "}
+                    {items.length === 1 ? "contribution" : "contributions"}
+                  </span>
                 </h3>
 
                 {items.map((contribution) => {

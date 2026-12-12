@@ -4,7 +4,7 @@ import { formatAllergies } from "@/utils/formatAllergies";
 import ContentBox from "@/ui/components/ContentBox";
 import { redirect } from "next/navigation";
 import { User } from "lucide-react";
-import IssuePills from "@/features/contributions/components/IssuePills";
+import IssuePills from "@/ui/components/IssuePills";
 
 import DeleteAccountButton from "@/features/account/components/DeleteAccountButton";
 
@@ -43,7 +43,6 @@ export default async function ProfilePage() {
               <IssuePills
                 alertIssues={formatAllergies(currentUser.avoids)}
                 otherIssues={[]}
-                justify="start"
               />
             )}
           </div>

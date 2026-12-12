@@ -1,9 +1,9 @@
 "use server";
+import { revalidatePath } from "next/cache";
 import { getContribution } from "@/data/dal/contribution/getContribution";
 import { deleteContribution as deleteContributionDAL } from "@/data/dal/contribution/deleteContribution";
 import { getInvite } from "@/data/dal/invite/getInvite";
 import { getCurrentUser } from "@/features/auth/services/getCurrentUser";
-import { revalidatePath } from "next/cache";
 
 export const deleteContribution = async (contributionId: number) => {
   const [currentUser, contribution] = await Promise.all([

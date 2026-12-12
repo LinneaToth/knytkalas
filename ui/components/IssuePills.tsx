@@ -1,18 +1,11 @@
 type Props = {
   alertIssues: string[];
   otherIssues: string[];
-  justify: "end" | "start" | "center";
 };
 
-export default function IssuePills({
-  alertIssues,
-  otherIssues,
-  justify,
-}: Props) {
-  const flexJustify = "justify-" + justify;
-
+export default function IssuePills({ alertIssues, otherIssues }: Props) {
   return (
-    <section className={`flex w-full ${flexJustify} flex-wrap gap-3`}>
+    <section className="flex w-full flex-wrap gap-3">
       {alertIssues.map((issue) => (
         <div
           key={"issue" + issue}

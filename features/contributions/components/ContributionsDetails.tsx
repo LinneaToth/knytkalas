@@ -1,12 +1,12 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useState } from "react";
+import { ChevronUp, ChevronDown } from "lucide-react";
 import ContentBox from "@/ui/components/ContentBox";
 import ContributionsList from "./ContributionsList";
 import CreateContribution from "./CreateContribution";
 import type { IssueType } from "@/generated/prisma";
 import type { getContributionsByEvent } from "../services/getContributionsByEvent";
-import { ChevronUp, ChevronDown } from "lucide-react";
 
 type Props = {
   contributions: Awaited<ReturnType<typeof getContributionsByEvent>>;
@@ -22,11 +22,10 @@ export default function ContributionsDetails({
   eventHasBeen,
 }: Props) {
   const [isExpanded, setIsExpanded] = useState(true);
-  const listRef = useRef<HTMLDivElement>(null);
 
   return (
     <ContentBox className="gap-8">
-      <header className="flex items-center justify-between" ref={listRef}>
+      <header className="flex items-center justify-between">
         <h2 className="text-h2 uppercase">On the table</h2>
         <button
           onClick={() => setIsExpanded(!isExpanded)}

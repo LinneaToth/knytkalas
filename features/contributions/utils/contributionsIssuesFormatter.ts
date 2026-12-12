@@ -1,14 +1,10 @@
-import type { IssueType } from "@/generated/prisma";
 import { isIssueType } from "@/utils/isIssueType";
 
-export const contributionsIssuesFormatter = (issues: IssueType[]) => {
-  let formattedIssues: IssueType[];
-  formattedIssues = issues.filter(isIssueType);
+export const contributionsIssuesFormatter = (issues: string[]) => {
+  const formattedIssues = issues.filter(isIssueType);
 
-  if (formattedIssues.includes("LACTOSE")) {
-    formattedIssues = [...formattedIssues, "DAIRY"];
-    formattedIssues = [...new Set(formattedIssues)];
-  }
+  if (formattedIssues.includes("LACTOSE") && !formattedIssues.includes("DAIRY"))
+    formattedIssues.push("DAIRY");
 
   return formattedIssues;
 };

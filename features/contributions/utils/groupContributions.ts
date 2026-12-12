@@ -1,5 +1,5 @@
-import type { getContributionsByEvent } from "../services/getContributionsByEvent";
 import { sortContributions } from "./sortContributions";
+import type { getContributionsByEvent } from "../services/getContributionsByEvent";
 
 export const groupContributions = (
   contributions: Awaited<ReturnType<typeof getContributionsByEvent>>,

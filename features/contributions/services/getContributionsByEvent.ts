@@ -8,7 +8,6 @@ export const getContributionsByEvent = async (id: number) => {
       ReturnType<typeof getInvitesByEvent>
     >[number]["contributions"][number];
     inviteId: number;
-    guestId: string;
     guestName: string;
   }[] = [];
 
@@ -18,7 +17,6 @@ export const getContributionsByEvent = async (id: number) => {
       contributions.push({
         contribution: contribution,
         inviteId: invite.id,
-        guestId: invite.guestId ?? "",
         guestName: invite.guestName,
       });
     });

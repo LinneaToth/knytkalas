@@ -3,10 +3,10 @@ import { revalidatePath } from "next/cache";
 import { getContribution } from "@/data/dal/contribution/getContribution";
 import { updateContribution as updateContributionDAL } from "@/data/dal/contribution/updateContribution";
 import { getInvite } from "@/data/dal/invite/getInvite";
-import { getContributionFormFields } from "../utils/contributionFormFields";
 import { getCurrentUser } from "@/features/auth/services/getCurrentUser";
+import { getContributionFormFields } from "../utils/contributionFormFields";
 import { contributionsIssuesFormatter } from "../utils/contributionsIssuesFormatter";
-import type { CategoryType, IssueType } from "@/generated/prisma";
+import type { CategoryType } from "@/generated/prisma";
 
 export const updateContribution = async (
   contributionId: number,
@@ -31,7 +31,7 @@ export const updateContribution = async (
     category: fields.category as CategoryType,
     servings: fields.servings ? Number(fields.servings) : null,
     description: fields.description || null,
-    contains: contributionsIssuesFormatter(fields.contains as IssueType[]),
+    contains: contributionsIssuesFormatter(fields.contains),
   });
 
   revalidatePath(`/dashboard/events/${invite.event.id}`);

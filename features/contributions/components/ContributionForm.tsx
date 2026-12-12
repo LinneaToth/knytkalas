@@ -3,8 +3,8 @@
 import { useId } from "react";
 import Form from "next/form";
 import { Trash2 } from "lucide-react";
-import Button from "@/ui/components/Button";
 import { CategoryType, IssueType } from "@/generated/prisma";
+import Button from "@/ui/components/Button";
 import type { ContributionFormFields } from "../utils/contributionFormFields";
 
 type Props = {
@@ -17,6 +17,9 @@ type Props = {
   inviteId?: number;
 };
 
+const CATEGORIES = Object.values(CategoryType);
+const ISSUE_TYPES = Object.values(IssueType);
+
 export default function ContributionForm({
   handleFormAction,
   mode,
@@ -27,8 +30,6 @@ export default function ContributionForm({
   onDelete,
 }: Props) {
   const id = useId();
-  const CATEGORIES = Object.values(CategoryType);
-  const ISSUE_TYPES = Object.values(IssueType);
 
   return (
     <Form
@@ -129,7 +130,7 @@ export default function ContributionForm({
                   />
                   <span className="text-sm">
                     {issue.toLowerCase() === "animalbased"
-                      ? "other animal based "
+                      ? "other animal based"
                       : issue.toLowerCase()}
                   </span>
                 </label>
