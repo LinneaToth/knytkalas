@@ -1,17 +1,11 @@
 import type { Metadata } from "next";
-import { Poppins, Bagel_Fat_One, Tienne } from "next/font/google";
+import { Poppins, Bagel_Fat_One } from "next/font/google"; //fonts are downloaded at build and served from own domain -> no calls to google upon using the site, yay
 import "./globals.css";
 
 const poppins = Poppins({
   variable: "--font-poppins",
   subsets: ["latin"],
   weight: ["300", "400", "500", "600", "700", "800"],
-});
-
-const tienne = Tienne({
-  variable: "--font-tienne",
-  subsets: ["latin"],
-  weight: ["400", "700"],
 });
 
 const bagelFatOne = Bagel_Fat_One({
@@ -26,7 +20,7 @@ export const metadata: Metadata = {
   icons: "/graphics/logo.svg",
 };
 
-export default async function RootLayout({
+export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
@@ -35,7 +29,7 @@ export default async function RootLayout({
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${poppins.variable} ${bagelFatOne.variable} ${tienne.variable} overscroll-y-none scroll-smooth antialiased`}
+      className={`${poppins.variable} ${bagelFatOne.variable} overscroll-y-none scroll-smooth antialiased`}
     >
       <body className="flex min-h-dvh w-full flex-col justify-between bg-[url('/graphics/bg.svg')] bg-cover bg-fixed">
         {children}

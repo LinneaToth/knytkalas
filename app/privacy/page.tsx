@@ -1,3 +1,5 @@
+//based on AI draft, edited
+
 import type { Metadata } from "next";
 import InfoPage from "@/features/pageFrame/components/InfoPage";
 
@@ -8,7 +10,7 @@ export const metadata: Metadata = {
 export default function PrivacyPage() {
   return (
     <InfoPage title="Privacy Policy">
-      <p>Last updated: 2026-12-09</p>
+      <p>Last updated: 2026-12-12</p>
       <p>
         Knytkalas.net is a student project built as part of a higher vocational
         education (in Swedish &ldquo;Yrkeshögskola, YH&rdquo;) examination
@@ -31,12 +33,12 @@ export default function PrivacyPage() {
             </li>
             <li>
               Event data — If you host an event, we store what you enter: The
-              occasion, description, date, location, and response deadline.
+              occasion, description, date, and location.
             </li>
             <li>
               Guest and invite data — If you invite someone, we store the
-              guest&apos;s name, their RSVP status, and how many guests they
-              are bringing.
+              guest&apos;s name, their RSVP status, and how many guests they are
+              bringing.
             </li>
             <li>
               Contribution data — If you or a guest signs up to bring something,
@@ -80,10 +82,12 @@ export default function PrivacyPage() {
         </li>
         <li>
           <h2 className="text-h2">How long we keep it</h2>
-          Event and invite data is kept for as long as the event exists, plus a
-          limited period after (or until deleted by the host). Deleting your
-          account removes your account data; contributions tied to a deleted
-          invite are removed as well.
+          Event and invite data is kept for as long as Knytkalas.net is running.
+          Hosts can cancel events but not delete them. Deleting your account
+          replaces your name and email with anonymous placeholders, removes your
+          profile picture and dietary information, signs you out everywhere, and
+          cancels events you host. Your invites are marked as declined, and your
+          contributions are no longer shown to others.
         </li>
         <li>
           <h2 className="text-h2">Your rights</h2> You can:
@@ -93,16 +97,16 @@ export default function PrivacyPage() {
             </li>
             <li>
               Delete your account, which removes your personal data from our
-              systems (subject to what&apos;s needed to keep other
-              users&apos; events consistent, e.g. an event you attended may
-              keep a record that a guest attended without your full profile).
+              systems (subject to what&apos;s needed to keep other users&apos;
+              events consistent, e.g. an event you attended may keep a record
+              that a guest attended without your full profile).
             </li>
           </ul>
         </li>
         <li>
-          <h2 className="text-h2">Children</h2> This Service isn&apos;t
-          directed at children and isn&apos;t intended for users under 13 (or
-          the minimum age required by Google&apos;s own terms).
+          <h2 className="text-h2">Children</h2> This Service isn&apos;t directed
+          at children and isn&apos;t intended for users under 13 (or the minimum
+          age required by Google&apos;s own terms).
         </li>
         <li>
           <h2 className="text-h2">Changes</h2> We may update this policy as

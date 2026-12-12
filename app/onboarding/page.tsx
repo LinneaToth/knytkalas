@@ -41,7 +41,7 @@ export default async function OnboardingPage({
               <h2 className="uppercase">
                 Sign in with your Google account to get started
               </h2>
-              <GoogleLogInButton callbackUrl={callbackUrl} />{" "}
+              <GoogleLogInButton callbackUrl={callbackUrl} />
             </>
           )}
         </ContentBox>

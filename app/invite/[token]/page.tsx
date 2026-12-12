@@ -30,13 +30,13 @@ export default async function Page({
 
   const event = invite.event;
 
-  const currentUser = await getCurrentUserId();
-  const isHost = currentUser === invite.invById;
+  const currentUserId = await getCurrentUserId();
+  const isHost = currentUserId === invite.invById;
 
   if (invite.guestId) {
     return (
       <>
-        <NavBar mode={currentUser ? "signedin" : "onboarding"} />
+        <NavBar mode={currentUserId ? "signedin" : "onboarding"} />
         <main className="flex h-screen w-full flex-col items-center justify-center bg-[url('/graphics/bg.svg')] bg-cover p-10 backdrop-blur-lg">
           <ContentBox className="gap-5 text-center">
             <h1 className="text-h1-box">
@@ -45,7 +45,7 @@ export default async function Page({
                 : "This invite has already been claimed!"}
             </h1>
             {isHost && (
-              <Button variant="primary" href={`/dashboard/events/${event.id}/`}>
+              <Button variant="primary" href={`/dashboard/events/${event.id}`}>
                 Back to event
               </Button>
             )}
@@ -57,8 +57,8 @@ export default async function Page({
 
   return (
     <>
-      <NavBar mode={currentUser ? "signedin" : "onboarding"} />
-      <main className="flex h-screen w-screen flex-col items-center justify-center bg-[url('/graphics/bg.svg')] bg-cover p-10 backdrop-blur-lg">
+      <NavBar mode={currentUserId ? "signedin" : "onboarding"} />
+      <main className="flex h-screen w-full flex-col items-center justify-center bg-[url('/graphics/bg.svg')] bg-cover p-10 backdrop-blur-lg">
         <ContentBox className="gap-5 text-left">
           <h1 className="text-h1-box">
             {isHost
@@ -75,11 +75,9 @@ export default async function Page({
           <p className="flex gap-3">
             <Clock10 />
             Start time:{" "}
-            {event.date.toLocaleTimeString([], {
-              hour: "numeric",
-              minute: "2-digit",
-              timeZone: "Europe/Stockholm",
-            })}
+            {event.date
+              .toLocaleTimeString("sv-SE", { timeZone: "Europe/Stockholm" })
+              .slice(0, -3)}
           </p>
           <p className="flex gap-3">
             <MapPin />
@@ -95,14 +93,14 @@ export default async function Page({
           {!isHost && <p>Let {event.host.name} know if you can make it!</p>}
 
           {isHost && (
-            <Button variant="primary" href={`/dashboard/events/${event.id}/`}>
+            <Button variant="primary" href={`/dashboard/events/${event.id}`}>
               Back to event
             </Button>
           )}
-          {!isHost && !currentUser && (
-            <GoogleLogInButton callbackUrl={`/invite/${token}/`} width="full" />
+          {!isHost && !currentUserId && (
+            <GoogleLogInButton callbackUrl={`/invite/${token}`} width="full" />
           )}
-          {!isHost && currentUser && (
+          {!isHost && currentUserId && (
             <JoinEventButton token={token} eventId={event.id} />
           )}
         </ContentBox>
