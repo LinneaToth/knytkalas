@@ -1,26 +1,18 @@
-"use server";
+//Fetches events user either hosts or is invited to, excluding those that are older than a week (or otherwise stated in props)
+import "server-only";
 
-import { getSessionUserId } from "@/data/auth/getSessionUserId";
+import { getCurrentUserId } from "@/features/auth/services/getCurrentUserId";
 import { getEventsByUser } from "@/data/dal/event/getEventsByUser";
 
-export const getUsersEvents = async (
-  attendance: "guest" | "host" | "all",
-  archivePastDays = 7,
-) => {
-  const userId = await getSessionUserId();
+export const getUsersEvents = async (archivePastDays = 7) => {
+  const userId = await getCurrentUserId();
   if (!userId) throw new Error("No session found"); //Proxy.ts guarantees a user with an active session when someone's in /dashboard, so a missing session means something is broken. Error thrown.
 
-  let events: Awaited<ReturnType<typeof getEventsByUser>> = [];
-
-  if (attendance === "host") events = await getEventsByUser(userId, "host");
-  if (attendance === "all") {
-    const [hosted, invited] = await Promise.all([
-      getEventsByUser(userId, "host"),
-      getEventsByUser(userId, "guest"),
-    ]);
-    events = [...hosted, ...invited];
-  } else if (attendance === "guest")
-    events = await getEventsByUser(userId, "guest");
+  const [hosted, invited] = await Promise.all([
+    getEventsByUser(userId, "host"),
+    getEventsByUser(userId, "guest"),
+  ]);
+  const events = [...hosted, ...invited];
 
   const currentEvents = events.filter(
     (e) =>

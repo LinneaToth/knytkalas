@@ -1,4 +1,7 @@
 "use client";
+
+//One of the components that would really benefit from some UI love and care <3 Rudimentary for now.
+
 import { useLinkStatus } from "next/link";
 import type { getUsersEvents } from "../services/getUsersEvents";
 import { Watch, CalendarDays, MapPin, Utensils } from "lucide-react";
@@ -13,35 +16,31 @@ type Props = {
 };
 
 export default function EventCard({ event, dateString, timeString }: Props) {
-  const { pending } = useLinkStatus();
-  if (!event) return <></>;
+  const { pending } = useLinkStatus(); //has the Link this component is sitting inside been clicked and the target route awaited?
 
   const { occasion, deletedAt, description } = event;
 
   const usersStatus = event.acceptedStatus;
   const contributionNames = event.usersContributions;
-  const eventDeleted = event.deletedAt !== null;
 
   return (
     <ContentBox
-      className="md:flex-row cursor-pointer hover:bg-white/90"
+      className="cursor-pointer hover:bg-white/90 md:flex-row"
       loading={pending}
     >
-      {" "}
       <article
         className={`text-foreground grid flex-1 grid-cols-2 grid-rows-[repeat(4,auto)] gap-3 md:grid-rows-[repeat(3,auto)]`}
       >
         <header className="col-span-2 col-start-1 row-span-1 row-start-1 flex flex-col">
           <h2 className="text-h2 uppercase">{occasion}</h2>
-          {event.role === "guest" && <h3>Hosted by {event.hostName}</h3>}{" "}
-          <p className="mt-5">{description}</p>{" "}
-        </header>{" "}
+          {event.role === "guest" && <h3>Hosted by {event.hostName}</h3>}
+          <p className="mt-5">{description}</p>
+        </header>
         <div className="col-start-2 row-start-1 ml-auto inline-flex gap-3 self-start">
           <ResponseStatus
-            perspective="self"
             isHost={event.role === "host"}
             status={usersStatus}
-            eventStatus={eventDeleted ? "CANCELLED" : "ACTIVE"}
+            eventStatus={deletedAt ? "CANCELLED" : "ACTIVE"}
           />
         </div>
         <span className="col-span-2 col-start-1 row-span-1 row-start-4 flex w-full flex-col flex-wrap justify-center gap-3 md:col-span-1 md:col-start-2 md:row-start-2">
@@ -58,10 +57,10 @@ export default function EventCard({ event, dateString, timeString }: Props) {
             )}
           </div>
         </span>
-        <section className="col-span-3 col-start-1 row-start-2 flex flex-col gap-3 md:col-span-1">
+        <section className="col-span-2 col-start-1 row-start-2 flex flex-col gap-3 md:col-span-1">
           <h3>When</h3>
           <p
-            className={`${deletedAt && "line-through"} flex gap-5 sm:flex-row`}
+            className={`${deletedAt ? "line-through" : ""} flex gap-5 sm:flex-row`}
           >
             <span className="flex gap-3">
               <CalendarDays />
@@ -71,8 +70,8 @@ export default function EventCard({ event, dateString, timeString }: Props) {
               <Watch /> {timeString}
             </span>
           </p>
-        </section>{" "}
-        <section className="col-span-2 col-start-1 row-start-3 flex flex-col gap-3 md:col-span-1 md:row-start-2 md:row-start-3">
+        </section>
+        <section className="col-span-2 col-start-1 row-start-3 flex flex-col gap-3 md:col-span-1 md:row-start-3">
           <h3>Where</h3>
           <p className="flex gap-3">
             <MapPin />
@@ -80,10 +79,9 @@ export default function EventCard({ event, dateString, timeString }: Props) {
           </p>
         </section>
         <section className="col-span-2 col-start-1 row-span-1 row-start-5 flex flex-col gap-3 md:col-span-1 md:col-start-2 md:row-start-3">
-          {" "}
           <h3>Your contributions</h3>
           <p className="flex flex-row gap-3">
-            <Utensils />{" "}
+            <Utensils />
             {contributionNames.length >= 1
               ? contributionNames.join(", ")
               : "None yet!"}

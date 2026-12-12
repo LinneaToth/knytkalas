@@ -21,9 +21,7 @@ export default function EventForm({
   return (
     <Form
       action={handleFormAction}
-      className={
-        "flex w-full cursor-pointer flex-col items-start justify-start gap-5"
-      }
+      className={"flex w-full flex-col items-start justify-start gap-5"}
     >
       {mode === "edit" && <h2 className="text-h2 uppercase">Edit event</h2>}
       <label htmlFor="occasion">Occasion *</label>
@@ -45,7 +43,6 @@ export default function EventForm({
         defaultValue={eventData?.description}
         className="input-field"
       />
-      {/* Location and date share a row from md and up, and stack on small screens */}
       <div className="flex w-full flex-col gap-5 md:flex-row">
         <div className="flex w-full flex-col gap-5">
           <label htmlFor="location">Location</label>

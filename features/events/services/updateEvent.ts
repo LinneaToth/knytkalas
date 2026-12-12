@@ -9,7 +9,6 @@ export const updateEvent = async (eventId: number, formData: FormData) => {
   const fields = getEventFormFields(formData);
   const { date } = fields;
 
-  //Expected errors return the fields too, so the form can be refilled with what the user typed
   if (isNaN(new Date(date).getTime())) return { error: "Invalid date", fields };
   if (new Date(date) < new Date())
     return { error: "Event date must be in the future", fields }; //User may well be expected to enter an old or invalid date, no error thrown

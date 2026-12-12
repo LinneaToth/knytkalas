@@ -18,7 +18,7 @@ type SaveState = { error: string; fields: EventFormFields } | undefined;
 
 type Props = {
   event: EventDetails;
-  date: string; //Passed as string from server component to forego hydration issues (mismatch between server and client date format), LT 2026-07-20
+  date: string; //Passed as string from server component to forego hydration issues (mismatch between server and client date format)
   time: string;
   role: "host" | "guest";
 };
@@ -29,8 +29,6 @@ export default function EventDetails({ event, date, time, role }: Props) {
 
   const eventHasBeen = event.date < new Date();
 
-  //Same pattern as handleDelete in ContributionsCard. confirm() stays outside the transition, so pending only covers the server call
-  //toggleCancelEvent has no expected errors to return, so no error state. Thrown errors reach the nearest error boundary, and revalidatePath in the action refreshes the page
   const handleToggleCancel = () => {
     if (
       !event.deletedAt &&
@@ -89,7 +87,7 @@ export default function EventDetails({ event, date, time, role }: Props) {
         {event.deletedAt && "Cancelled event"}
         {!eventHasBeen && !event.deletedAt && "When & Where"}
       </h2>
-      <p>Hosted by: {role === "host" ? "You! " : event.hostName}</p>
+      <p>Hosted by: {role === "host" ? "You!" : event.hostName}</p>
 
       {event.description && <p>{event.description}</p>}
       <article className="flex w-full flex-col items-stretch gap-3 py-5 xl:flex-row">
@@ -98,14 +96,13 @@ export default function EventDetails({ event, date, time, role }: Props) {
         >
           <figure className="icon-figure-success">
             <CalendarDays color="white" />
-          </figure>{" "}
+          </figure>
           {date}
         </div>
         <div
           className={`${event.deletedAt ? "line-through" : ""} bg-card-background/60 flex items-center gap-3 rounded-2xl p-5 xl:flex-1`}
         >
           <figure className="icon-figure-success">
-            {" "}
             <Clock10 color="white" />
           </figure>
           Start time: {time}
@@ -113,7 +110,7 @@ export default function EventDetails({ event, date, time, role }: Props) {
         <div className="bg-card-background/60 flex items-center gap-3 rounded-2xl p-5 xl:flex-1">
           <figure className="icon-figure-success">
             <MapPin color="white" />
-          </figure>{" "}
+          </figure>
           {event.location ? event.location : "Location to be decided"}
         </div>
       </article>

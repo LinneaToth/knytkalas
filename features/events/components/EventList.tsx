@@ -12,14 +12,9 @@ export default function EventList({ events }: Props) {
 
   return (
     <div className="flex flex-col gap-5">
-      {events.length === 0 && <p>You currently have no events.</p>}
       {sortedByDate.map((event) => (
-        <Link
-          href={`/dashboard/events/${event.id}`}
-          key={event.occasion + event.id}
-        >
+        <Link href={`/dashboard/events/${event.id}`} key={event.id}>
           <EventCard
-            key={event.id}
             event={event}
             dateString={event.date.toLocaleDateString("sv-SE", {
               timeZone: "Europe/Stockholm",

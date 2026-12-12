@@ -4,18 +4,14 @@ import { Check, Hourglass, X, Crown, CircleX } from "lucide-react";
 type Props = {
   status?: "GOING" | "PENDING" | "DECLINED";
   isHost?: boolean;
-  perspective?: "self" | "other";
   eventStatus?: "CANCELLED" | "ACTIVE";
 };
 
 export default function ResponseStatus({
   status = "PENDING",
   isHost = false,
-  perspective = "other",
   eventStatus = "ACTIVE",
 }: Props) {
-  const self = perspective === "self";
-
   if (isHost && eventStatus === "CANCELLED")
     return (
       <Pill tone="neutral" filled icon={<Crown size={12} />}>
@@ -40,24 +36,20 @@ export default function ResponseStatus({
   if (status === "GOING")
     return (
       <Pill tone="success" icon={<Check size={12} />}>
-        {self ? "You're going" : "Going"}
+        You&apos;re going
       </Pill>
     );
 
   if (status === "DECLINED")
     return (
       <Pill tone="error" icon={<X size={12} />}>
-        {self ? "Can't make it" : "Declined"}
+        Can&apos;t make it
       </Pill>
     );
 
   return (
-    <Pill
-      tone={self ? "accent" : "neutral"}
-      filled={self}
-      icon={<Hourglass size={12} />}
-    >
-      {self ? "Needs your answer" : "Pending"}
+    <Pill tone="accent" filled icon={<Hourglass size={12} />}>
+      Needs your answer
     </Pill>
   );
 }

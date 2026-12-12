@@ -761,6 +761,12 @@ Planned to dedicate my day to reading through the code, so naturally I ended up 
 
 # [2026-12-11]
 
-The read through turned refactoring commences. Tightened the account deletion logic. Refactored the deletion into a transaction, so an account is never just partially (soft)deleted. (docs)[https://www.prisma.io/docs/orm/fundamentals/transactions]. All or nothing.
+The read through turned refactoring was resumed. Tightened the account deletion logic. Refactored the deletion into a transaction, so an account is never just partially (soft)deleted. (docs)[https://www.prisma.io/docs/orm/fundamentals/transactions]. All or nothing.
 
 A recurring theme in my DAL was that I had a lot of extra logic turning data into DTO's. Completely unnecessary; these extra rows were replaced with a prisma select.
+
+Managed to go through and clean up the rest of the DAL functions, and all features save contributions and events. Those are what Saturdays are for, I've heard.
+
+Fixed a handful of bugs. Cleaned up dead code. Yay friday.
+
+# [2026-12-12]

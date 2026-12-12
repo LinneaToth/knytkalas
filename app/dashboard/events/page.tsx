@@ -6,7 +6,7 @@ import Button from "@/ui/components/Button";
 import ContentBox from "@/ui/components/ContentBox";
 
 export default async function Page() {
-  const usersEvents = await getUsersEvents("all");
+  const usersEvents = await getUsersEvents();
 
   return (
     <div className="flex h-full flex-col">

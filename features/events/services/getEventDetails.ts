@@ -1,4 +1,5 @@
 import "server-only";
+//Fetches you info about one particular event, inlcuding its guests/invites and users own invite status
 
 import { getCurrentUserId } from "@/features/auth/services/getCurrentUserId";
 import { getEvent } from "@/data/dal/event/getEvent";
