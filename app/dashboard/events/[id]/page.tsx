@@ -15,9 +15,9 @@ export default async function Page({
 }) {
   const { id } = await params;
   const eventId = Number(id);
-  if (!Number.isInteger(eventId)) return notFound(); //404 if id is not a valid int, no lookups needed
+  if (!Number.isInteger(eventId)) notFound(); //404 if id is not a valid int, no lookups needed
   const event = await getEventDetails(eventId);
-  if (!event) return notFound(); //404 if event not found or user not authorized to see it
+  if (!event) notFound(); //404 if event not found or user not authorized to see it
   const user = await getCurrentUser();
   if (!user) throw new Error("No session found"); //getEventDetails already throws without a session, and proxy.ts requires one in /dashboard. Getting here without a user means something is broken
 
@@ -30,11 +30,10 @@ export default async function Page({
   const userAvoids = user.avoids;
   const eventHasBeen = event.date < new Date();
 
-  //Time right now only works in Sweden. If locale feature later is introduced; time coversion must be implemented.
+  //Time right now only works in Sweden. If locale feature later is introduced; time conversion must be implemented.
   return (
     <>
       <header className="p-10">
-        {" "}
         <h1 className="text-h1">{event.occasion}</h1>
       </header>
       <div className="grid min-h-0 w-full grid-cols-1 gap-6 overflow-y-auto px-5 md:grid-cols-3 md:px-10">
@@ -50,7 +49,7 @@ export default async function Page({
               })
               .slice(0, -3)}
             role={role}
-          />{" "}
+          />
           <div className="lg:hidden">
             <ResponseDetails role={role} event={event} />
           </div>
@@ -59,11 +58,11 @@ export default async function Page({
             inviteId={usersInviteId}
             avoids={userAvoids}
             eventHasBeen={eventHasBeen}
+            isDeclined={event.status === "DECLINED"}
           />
           <GuestDetails role={role} event={event} />
         </section>
         <section className="hidden flex-col gap-5 md:-row-end-1 lg:col-span-1 lg:col-start-3 lg:row-start-1 lg:flex">
-          {" "}
           <ResponseDetails role={role} event={event} />
         </section>
       </div>

@@ -13,6 +13,7 @@ type Props = {
   inviteId: number;
   avoids?: IssueType[];
   eventHasBeen: boolean;
+  isDeclined: boolean;
 };
 
 export default function ContributionsDetails({
@@ -20,6 +21,7 @@ export default function ContributionsDetails({
   inviteId,
   avoids,
   eventHasBeen,
+  isDeclined,
 }: Props) {
   const [isExpanded, setIsExpanded] = useState(true);
 
@@ -57,7 +59,9 @@ export default function ContributionsDetails({
             usersInviteId={inviteId}
             eventHasBeen={eventHasBeen}
           />
-          {!eventHasBeen && <CreateContribution inviteId={inviteId} />}
+          {!eventHasBeen && !isDeclined && (
+            <CreateContribution inviteId={inviteId} />
+          )}
         </div>
       </div>
     </ContentBox>

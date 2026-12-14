@@ -10,7 +10,8 @@ import DeleteAccountButton from "@/features/account/components/DeleteAccountButt
 
 export default async function ProfilePage() {
   const currentUser = await getCurrentUser();
-  if (!currentUser?.onboarded) redirect("/login");
+  if (!currentUser) redirect("/login");
+  if (!currentUser.onboarded) redirect("/onboarding");
 
   return (
     <>
@@ -33,9 +34,7 @@ export default async function ProfilePage() {
               {currentUser.name}
             </p>
 
-            <h2 className="flex items-center gap-3">
-              Registered dietary issues
-            </h2>
+            <h2>Registered dietary issues</h2>
             {currentUser.avoids.length === 0 && (
               <p className="italic">None registered</p>
             )}

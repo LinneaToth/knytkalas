@@ -17,7 +17,7 @@ export default function PrivacyPage() {
         project. This policy explains what personal data is collected when you
         use it, and how it&apos;s handled.
       </p>
-      <ol className="flex list-decimal flex-col gap-3">
+      <ol className="flex flex-col gap-3">
         <li>
           <h2 className="text-h2">What we collect</h2>
           <ul className="flex flex-col gap-3">

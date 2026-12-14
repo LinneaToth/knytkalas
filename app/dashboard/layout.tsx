@@ -1,7 +1,7 @@
 import Footer from "@/features/pageFrame/components/Footer";
 import NavBar from "@/features/pageFrame/components/NavBar";
 
-export default async function DashboardLayout({
+export default function DashboardLayout({
   children,
 }: {
   children: React.ReactNode;

@@ -11,7 +11,7 @@ export default async function Page() {
   return (
     <div className="flex h-full flex-col">
       <header className="p-10">
-        <h1 className="text-h1">My Events </h1>
+        <h1 className="text-h1">My Events</h1>
       </header>
 
       <section className="h-full w-full scrollbar-none overflow-y-scroll px-5 md:px-10">
@@ -19,7 +19,6 @@ export default async function Page() {
         {usersEvents.length === 0 && (
           <ContentBox className="h-full">
             <div className="flex h-full flex-col items-center justify-center gap-5">
-              {" "}
               <Image
                 src="/graphics/create-event.png"
                 alt="Mascot holding phone, in front of geometrical shapes"

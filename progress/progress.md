@@ -770,3 +770,155 @@ Managed to go through and clean up the rest of the DAL functions, and all featur
 Fixed a handful of bugs. Cleaned up dead code. Yay friday.
 
 # [2026-12-12]
+
+Read through and cleaned up the rest of the code.
+
+# [2026-12-12]
+
+Asked Claude to map some manual tests for me. I went through them as follows:
+
+## 0. Automated checks
+
+| #   | Do                 | Expected                                                               | Result |
+| --- | ------------------ | ---------------------------------------------------------------------- | ------ |
+| 0.1 | `npx tsc --noEmit` | No type errors                                                         | ✅     |
+| 0.2 | `npm run lint`     | No errors                                                              | ✅     |
+| 0.3 | `npm run build`    | Build succeeds (catches `server-only` imported into client components) | ✅     |
+
+## 1. Routing and access (proxy.ts)
+
+Logged out:
+
+| #   | Do                            | Expected               | Result |
+| --- | ----------------------------- | ---------------------- | ------ |
+| 1.1 | Go to `/`                     | Landing page           | ✅     |
+| 1.2 | Go to `/dashboard/events`     | Redirected to `/login` | ✅     |
+| 1.3 | Go to `/privacy` and `/terms` | Pages load             | ✅     |
+| 1.4 | Go to `/nonsense`             | Redirected to `/login` | ✅     |
+
+Logged in as A:
+
+| #   | Do                               | Expected                          | Result |
+| --- | -------------------------------- | --------------------------------- | ------ |
+| 1.5 | Go to `/`                        | Redirected to `/dashboard/events` | ✅     |
+| 1.6 | Go to `/login`                   | Redirected away                   | ✅     |
+| 1.7 | Go to `/dashboard`               | Redirected to `/dashboard/events` | ✅     |
+| 1.8 | Go to `/dashboard/events/abc`    | 404 page                          | ✅     |
+| 1.9 | Go to `/dashboard/events/999999` | 404 page                          | ✅     |
+
+## 2. Signup and onboarding (new user)
+
+| #   | Do                                        | Expected                                   | Result |
+| --- | ----------------------------------------- | ------------------------------------------ | ------ |
+| 2.1 | Sign in from `/login`                     | Lands on `/onboarding`                     | ✅     |
+| 2.2 | Step 1: press Enter in the name field     | Goes to next step, doesn't submit the form | ✅     |
+| 2.3 | Choose only lactose and finish            | Lands on dashboard                         | ✅     |
+| 2.4 | Open profile                              | Correct name, lactose shown as dairy pill  | ✅     |
+| 2.5 | Go to `/onboarding` again                 | Redirected away                            | ✅     |
+| 2.6 | Go to `/onboarding?target-url=//evil.com` | Ends up on `/dashboard`, not evil.com      | ✅     |
+
+## 3. Events (as A)
+
+| #   | Do                                                   | Expected                                       | Result |
+| --- | ---------------------------------------------------- | ---------------------------------------------- | ------ |
+| 3.1 | Create event today 18:00 with location + description | Redirected to event page, time shows 18:00     | ✅     |
+| 3.2 | Try to create an event in the past                   | Error message, form keeps what I typed         | ✅     |
+| 3.3 | Create event without location                        | "Location to be decided" on invite page        | ✅     |
+| 3.4 | Events list                                          | Both events show, cards OK on mobile + desktop | ✅     |
+| 3.5 | Edit event, change time to 19:00                     | Saves, page updates without reload             | ✅     |
+| 3.6 | Edit and set a past date                             | Error message, form keeps input                | ✅     |
+| 3.7 | Check own guest list                                 | Host is listed as GOING                        | ✅     |
+
+## 4. Invites (A creates, B claims)
+
+| #    | Do                                             | Expected                                                   | Result |
+| ---- | ---------------------------------------------- | ---------------------------------------------------------- | ------ |
+| 4.1  | A: create invite named `"  Bob  "`             | Guest list shows "Bob", spaces trimmed                     | ✅     |
+| 4.2  | A: create invite with 1-letter name            | Error "A guest name is needed"                             | ✅     |
+| 4.3  | A: click Invite link                           | Button shows "Copied!", link pastes correctly              | ✅     |
+| 4.4  | A: open the link                               | "This invite is for Bob", Back to event, time 18:00        | ✅     |
+| 4.5  | B, logged out: open the link                   | "You are invited to…", host name, Google button            | ✅     |
+| 4.6  | B: sign in from invite → onboarding (if new)   | Ends up back on the invite page                            | ✅     |
+| 4.7  | B: click Join                                  | Event page opens, A sees B's profile name instead of "Bob" | ✅     |
+| 4.8  | A: open the same link again                    | "This invite was claimed by …"                             | ✅     |
+| 4.9  | A: create a second invite, B tries to claim it | Error "You are already invited to this event"              | ✅     |
+| 4.10 | A: try to claim own invite link                | Error "You can't claim your own invite"                    | ✅     |
+| 4.11 | Open `/invite/fake-token`                      | "Invite not found"                                         | ✅     |
+
+## 5. RSVP and extra guests (B)
+
+| #   | Do                                 | Expected                                  | Result |
+| --- | ---------------------------------- | ----------------------------------------- | ------ |
+| 5.1 | B: click Going                     | Status updates, A sees it after refresh   | ✅     |
+| 5.2 | B: add extras (+), then remove (−) | Count never goes below 1                  | ✅     |
+| 5.3 | B: click Declined                  | B's contributions disappear from the list | ✅     |
+| 5.4 | GuestRow layout (A's view)         | Dots, extras, X, allergy pills look right | ✅     |
+
+**Finding:** The "Bring contribution" button is not hidden when my status is Declined. A contribution added while declined was saved, but did not show in the list (declined invites are filtered out). When I changed my response to Going, the contribution added while not going showed up in the list. Off to the backlog with you.
+
+## 6. Access control
+
+| #   | Do                                  | Expected                                       | Result |
+| --- | ----------------------------------- | ---------------------------------------------- | ------ |
+| 6.1 | C (not invited): open A's event URL | 404, not an error page                         | ✅     |
+| 6.2 | B on A's event                      | No edit/cancel, no X on others, no invite form | ✅     |
+| 6.3 | B                                   | No X on own row                                | ✅     |
+
+**Finding:** A signed-out user (with an expired session in the browser) opening an event link they are not invited to (prod, /dashboard/events/10) gets the error screen ("Something went wrong") instead of being redirected to /login. They also get the signed-in nav bar, which is not correct. When signed out it worked as intended, they were redirected to login. Not a big issue, goes on the backlog.
+
+## 7. Contributions
+
+| #   | Do                                                  | Expected                                | Result |
+| --- | --------------------------------------------------- | --------------------------------------- | ------ |
+| 7.1 | Create contribution without servings or description | Saves without errors                    | ✅     |
+| 7.2 | Create with servings, description, contains dairy   | Saves, pills show                       | ✅     |
+| 7.3 | Someone adds a dairy dish, B has dairy allergy      | Warning pill/highlight for B            | ✅     |
+| 7.4 | Edit contribution, clear servings, save             | Servings disappear                      | ✅     |
+| 7.5 | Delete a contribution                               | Disappears without reload               | ✅     |
+| 7.6 | A views B's contributions                           | Visible, but no edit/delete             | ✅     |
+| 7.7 | Grouping/sorting                                    | Grouped by category, OK with many items | ✅     |
+
+**Finding:** The number of servings does not show in the contributions list. It is saved and prefilled when editing, but never displayed.
+
+## 8. Cancel and uninvite (A)
+
+| #   | Do                                                                   | Expected                                                           | Result |
+| --- | -------------------------------------------------------------------- | ------------------------------------------------------------------ | ------ |
+| 8.1 | Cancel event                                                         | Shown as cancelled, B sees it after refresh                        | ✅     |
+| 8.2 | Try to create an invite on cancelled event                           | Form hidden or error, must not succeed                             | ✅     |
+| 8.3 | Republish                                                            | Back to normal                                                     | ✅     |
+| 8.4 | Uninvite an unclaimed guest (X). Check that claimed guests have no X | Guest gone from list. X only on unclaimed invites and Deleted User | ✅     |
+| 8.5 | Uninvite in tab 1, click Invite link for same guest in tab 2         | Error message, no crash                                            | ✅     |
+
+**Finding:** The invite page (link with token) does not say anything about the event being cancelled.
+
+**Finding:** In 8.5, "Invite not found" is rendered above the "Going" headline in the guest list. It should be in the same card as the guest it belongs to, maybe below everything else.
+
+## 9. Account
+
+| #   | Do                           | Expected                                             | Result |
+| --- | ---------------------------- | ---------------------------------------------------- | ------ |
+| 9.1 | Sign out                     | Landing/login, `/dashboard` redirects to `/login`    | ✅     |
+| 9.2 | C: delete account            | Can reach `/login`, nothing hangs                    | ✅     |
+| 9.3 | Check event C was invited to | "Deleted User" in guest list, host can uninvite them | ✅     |
+
+## 10. Visuals and responsive layout
+
+| #    | Check                             | Result |
+| ---- | --------------------------------- | ------ |
+| 10.1 | Favicon shows in tab              | ✅     |
+| 10.2 | Fonts and colors look as before   | ✅     |
+| 10.3 | All pages at mobile width         | ✅     |
+| 10.4 | Landing page, privacy, terms, 404 | ✅     |
+
+**Finding:** The numbered lists on the privacy and terms pages are overkill and ugly. Remove the numbering.
+
+## 11. Production
+
+| #    | Check                                                | Result |
+| ---- | ---------------------------------------------------- | ------ |
+| 11.1 | Copied invite link starts with prod domain           | ✅     |
+| 11.2 | Event created at 18:00 shows 18:00 (server runs UTC) | ✅     |
+| 11.3 | Invite flow (4.5–4.7) on a real phone                | ✅     |
+
+I fixed the quick ones (numbered list and conditionally hidden contributions button), the rest will be polish for later.

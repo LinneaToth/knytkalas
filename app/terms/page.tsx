@@ -16,7 +16,7 @@ export default function TermsPage() {
         what&apos;s expected of you as a user, and what you can and can&apos;t
         hold us responsible for.
       </p>
-      <ol className="flex list-decimal flex-col gap-3">
+      <ol className="flex flex-col gap-3">
         <li>
           <h2 className="text-h2">Acceptance</h2>
           By creating an account or using Knytkalas.net, you agree to these
