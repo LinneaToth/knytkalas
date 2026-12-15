@@ -20,7 +20,7 @@ export default async function Page({
       <>
         <NavBar mode="onboarding" />
         <main className="flex h-screen w-full flex-col items-center justify-center bg-[url('/graphics/bg.svg')] bg-cover p-10 backdrop-blur-lg">
-          <ContentBox className="gap-5 text-center">
+          <ContentBox className="w-full max-w-lg gap-5 text-center">
             <h1 className="text-h1-box">Invite not found</h1>
           </ContentBox>
         </main>
@@ -38,7 +38,7 @@ export default async function Page({
       <>
         <NavBar mode={currentUserId ? "signedin" : "onboarding"} />
         <main className="flex h-screen w-full flex-col items-center justify-center bg-[url('/graphics/bg.svg')] bg-cover p-10 backdrop-blur-lg">
-          <ContentBox className="gap-5 text-center">
+          <ContentBox className="w-full max-w-lg gap-5 text-center">
             <h1 className="text-h1-box">
               {isHost
                 ? `This invite was claimed by ${invite.guestName}!`
@@ -59,7 +59,7 @@ export default async function Page({
     <>
       <NavBar mode={currentUserId ? "signedin" : "onboarding"} />
       <main className="flex h-screen w-full flex-col items-center justify-center bg-[url('/graphics/bg.svg')] bg-cover p-10 backdrop-blur-lg">
-        <ContentBox className="gap-5 text-left">
+        <ContentBox className="w-full max-w-lg gap-5 text-left">
           <h1 className="text-h1-box">
             {isHost
               ? `This invite is for ${invite.guestName}`
