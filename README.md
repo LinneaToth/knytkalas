@@ -73,7 +73,3 @@ proxy.ts          Optimistic session check and route-based redirects
 
 - **[Logbook](progress/progress.md)**: progress and decisions, session by session
 - The project report and presentation are submitted separately as part of the course.
-
-## Credits
-
-Design, illustrations and code by Linnéa Toth. The clay figures are based on my own hand-drawn sketches, rendered in 3D with Gemini and then edited in Affinity. AI (Claude Code, Gemini) was used as primarily as a tutor, sounding board and for debugging, with some experimental limited code generation, as described in the report.
