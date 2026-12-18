@@ -6,7 +6,7 @@ _Knytkalas_ is Swedish for "potluck": a gathering where every guest brings dishe
 
 This is my solo examination project from 2026 in the higher vocational education programme [Frontendutvecklare React](https://www.boras.se/frontendreactdistans) at Yrkeshögskolan Borås.
 
-<!-- TODO: add screenshots here -->
+![Mockups of knytkalas.net on different devices](progress/img/mockups.png)
 
 ## Features
 
