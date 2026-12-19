@@ -11,7 +11,7 @@ This is my solo examination project from 2026 in the higher vocational education
 ## Features
 
 - **Sign in with Google**
-- **Onboarding** where user registers their name and dietary restrictions
+- **Onboarding**: user registers their name and dietary restrictions
 - **Events**: create, edit, cancel and re-publish. Past and cancelled events are locked
 - **Invite links**: the host generates personal invite links to share with guests
 - **RSVP**: guests accept or decline, and can bring extra guests of their own (their young kids, for instance)
